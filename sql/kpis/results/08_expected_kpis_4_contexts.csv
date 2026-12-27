@@ -1,0 +1,97 @@
+kpi_id,kpi_name,filter_context,sql_value,unit,notes
+KPI-01,Total Revenue,all,13494400.74,BRL,Sum of item price for valid orders
+KPI-01,Total Revenue,category_health_beauty,1255695.13,BRL,Sum of item price for valid orders
+KPI-01,Total Revenue,month_2018_05,992871.75,BRL,Sum of item price for valid orders
+KPI-01,Total Revenue,state_SP,5165781.70,BRL,Sum of item price for valid orders
+KPI-02,GMV,all,15735527.03,BRL,Sum of price + freight for valid orders
+KPI-02,GMV,category_health_beauty,1437665.78,BRL,Sum of price + freight for valid orders
+KPI-02,GMV,month_2018_05,1145686.46,BRL,Sum of price + freight for valid orders
+KPI-02,GMV,state_SP,5880371.61,BRL,Sum of price + freight for valid orders
+KPI-03,Delivered Revenue,all,13221498.11,BRL,Sum of item price where status=delivered
+KPI-03,Delivered Revenue,category_health_beauty,1233131.72,BRL,Sum of item price where status=delivered
+KPI-03,Delivered Revenue,month_2018_05,977544.69,BRL,Sum of item price where status=delivered
+KPI-03,Delivered Revenue,state_SP,5069547.64,BRL,Sum of item price where status=delivered
+KPI-04,Total Orders,all,98199,orders,Distinct valid order_id in fact_order_items (D-14)
+KPI-04,Total Orders,category_health_beauty,8800,orders,Distinct valid order_id in fact_order_items (D-14)
+KPI-04,Total Orders,month_2018_05,6833,orders,Distinct valid order_id in fact_order_items (D-14)
+KPI-04,Total Orders,state_SP,41130,orders,Distinct valid order_id in fact_order_items (D-14)
+KPI-05,Average Order Value,all,137.42,BRL,Total Revenue / Total Orders
+KPI-05,Average Order Value,category_health_beauty,142.69,BRL,Total Revenue / Total Orders
+KPI-05,Average Order Value,month_2018_05,145.31,BRL,Total Revenue / Total Orders
+KPI-05,Average Order Value,state_SP,125.60,BRL,Total Revenue / Total Orders
+KPI-06,Unique Customers,all,94983,customers,Distinct customer_unique_id in fact_order_items
+KPI-06,Unique Customers,category_health_beauty,8644,customers,Distinct customer_unique_id in fact_order_items
+KPI-06,Unique Customers,month_2018_05,6775,customers,Distinct customer_unique_id in fact_order_items
+KPI-06,Unique Customers,state_SP,39741,customers,Distinct customer_unique_id in fact_order_items
+KPI-07,Revenue Previous Month,all,878044.27,BRL,Prior month within context (ref 2018-08 except month_2018_05)
+KPI-07,Revenue Previous Month,category_health_beauty,105517.68,BRL,Prior month within context (ref 2018-08 except month_2018_05)
+KPI-07,Revenue Previous Month,month_2018_05,993592.98,BRL,Prior month within context (ref 2018-08 except month_2018_05)
+KPI-07,Revenue Previous Month,state_SP,324517.71,BRL,Prior month within context (ref 2018-08 except month_2018_05)
+KPI-08,Revenue MoM Growth,all,-0.033238,ratio,(Rev - PrevMonth) / PrevMonth
+KPI-08,Revenue MoM Growth,category_health_beauty,0.141759,ratio,(Rev - PrevMonth) / PrevMonth
+KPI-08,Revenue MoM Growth,month_2018_05,-0.000726,ratio,(Rev - PrevMonth) / PrevMonth
+KPI-08,Revenue MoM Growth,state_SP,0.215352,ratio,(Rev - PrevMonth) / PrevMonth
+KPI-09,Revenue Previous Year,all,568245.79,BRL,Same month prior year within context
+KPI-09,Revenue Previous Year,category_health_beauty,49813.91,BRL,Same month prior year within context
+KPI-09,Revenue Previous Year,month_2018_05,503159.19,BRL,Same month prior year within context
+KPI-09,Revenue Previous Year,state_SP,198355.20,BRL,Same month prior year within context
+KPI-10,Revenue YoY Growth,all,0.493826,ratio,(Rev - PrevYear) / PrevYear
+KPI-10,Revenue YoY Growth,category_health_beauty,1.418515,ratio,(Rev - PrevYear) / PrevYear
+KPI-10,Revenue YoY Growth,month_2018_05,0.973276,ratio,(Rev - PrevYear) / PrevYear
+KPI-10,Revenue YoY Growth,state_SP,0.988368,ratio,(Rev - PrevYear) / PrevYear
+KPI-11,YTD Revenue,all,7341037.41,BRL,Cumulative Jan-ref_month revenue within context
+KPI-11,YTD Revenue,category_health_beauty,770002.81,BRL,Cumulative Jan-ref_month revenue within context
+KPI-11,YTD Revenue,month_2018_05,4750867.51,BRL,Cumulative Jan-ref_month revenue within context
+KPI-11,YTD Revenue,state_SP,2960176.65,BRL,Cumulative Jan-ref_month revenue within context
+KPI-12,Rolling 3-Month Revenue,all,2590169.90,BRL,Trailing 3-month revenue ending at ref_month
+KPI-12,Rolling 3-Month Revenue,category_health_beauty,333789.38,BRL,Trailing 3-month revenue ending at ref_month
+KPI-12,Rolling 3-Month Revenue,month_2018_05,2967515.79,BRL,Trailing 3-month revenue ending at ref_month
+KPI-12,Rolling 3-Month Revenue,state_SP,1061671.10,BRL,Trailing 3-month revenue ending at ref_month
+KPI-13,Repeat Customer Rate,all,0.030403,ratio,Customers >=2 valid orders / >=1 valid order (orders in context)
+KPI-13,Repeat Customer Rate,category_health_beauty,0.017237,ratio,Customers >=2 valid orders / >=1 valid order (orders in context)
+KPI-13,Repeat Customer Rate,month_2018_05,0.008118,ratio,Customers >=2 valid orders / >=1 valid order (orders in context)
+KPI-13,Repeat Customer Rate,state_SP,0.031502,ratio,Customers >=2 valid orders / >=1 valid order (orders in context)
+KPI-14,Average Delivery Days,all,12.558217,days,Mean delivered-purchase days (excludes null/negative)
+KPI-14,Average Delivery Days,category_health_beauty,12.075152,days,Mean delivered-purchase days (excludes null/negative)
+KPI-14,Average Delivery Days,month_2018_05,11.419029,days,Mean delivered-purchase days (excludes null/negative)
+KPI-14,Average Delivery Days,state_SP,8.763390,days,Mean delivered-purchase days (excludes null/negative)
+KPI-15,Late Delivery Rate,all,0.067731,ratio,"delivered::date > estimated::date among known delivery dates (D-13, D-16)"
+KPI-15,Late Delivery Rate,category_health_beauty,0.075055,ratio,"delivered::date > estimated::date among known delivery dates (D-13, D-16)"
+KPI-15,Late Delivery Rate,month_2018_05,0.065639,ratio,"delivered::date > estimated::date among known delivery dates (D-13, D-16)"
+KPI-15,Late Delivery Rate,state_SP,0.044939,ratio,"delivered::date > estimated::date among known delivery dates (D-13, D-16)"
+KPI-16,Delivery Delay Days,all,-11.875889,days,Mean delivered::date - estimated::date (D-13)
+KPI-16,Delivery Delay Days,category_health_beauty,-11.979877,days,Mean delivered::date - estimated::date (D-13)
+KPI-16,Delivery Delay Days,month_2018_05,-12.190991,days,Mean delivered::date - estimated::date (D-13)
+KPI-16,Delivery Delay Days,state_SP,-11.076693,days,Mean delivered::date - estimated::date (D-13)
+KPI-17,Average Review Score,all,4.086386,score_1_to_5,Mean latest review score per order (D-06; purchase date basis)
+KPI-17,Average Review Score,category_health_beauty,4.180709,score_1_to_5,Mean latest review score per order (D-06; purchase date basis)
+KPI-17,Average Review Score,month_2018_05,4.194180,score_1_to_5,Mean latest review score per order (D-06; purchase date basis)
+KPI-17,Average Review Score,state_SP,4.173200,score_1_to_5,Mean latest review score per order (D-06; purchase date basis)
+KPI-17b,On-Time Review Score,all,4.290386,score_1_to_5,Mean latest review score where is_delivered and is_late=FALSE (purchase date basis)
+KPI-17b,On-Time Review Score,category_health_beauty,4.379142,score_1_to_5,Mean latest review score where is_delivered and is_late=FALSE (purchase date basis)
+KPI-17b,On-Time Review Score,month_2018_05,4.339220,score_1_to_5,Mean latest review score where is_delivered and is_late=FALSE (purchase date basis)
+KPI-17b,On-Time Review Score,state_SP,4.324594,score_1_to_5,Mean latest review score where is_delivered and is_late=FALSE (purchase date basis)
+KPI-17c,Late Delivery Review Score,all,2.270491,score_1_to_5,Mean latest review score where is_delivered and is_late=TRUE (purchase date basis)
+KPI-17c,Late Delivery Review Score,category_health_beauty,2.342812,score_1_to_5,Mean latest review score where is_delivered and is_late=TRUE (purchase date basis)
+KPI-17c,Late Delivery Review Score,month_2018_05,2.757437,score_1_to_5,Mean latest review score where is_delivered and is_late=TRUE (purchase date basis)
+KPI-17c,Late Delivery Review Score,state_SP,2.547032,score_1_to_5,Mean latest review score where is_delivered and is_late=TRUE (purchase date basis)
+KPI-18,Category Revenue Contribution,all,0.093053,ratio,health_beauty share of context revenue (1.0 when sliced to category)
+KPI-18,Category Revenue Contribution,category_health_beauty,1.000000,ratio,health_beauty share of context revenue (1.0 when sliced to category)
+KPI-18,Category Revenue Contribution,month_2018_05,0.096640,ratio,health_beauty share of context revenue (1.0 when sliced to category)
+KPI-18,Category Revenue Contribution,state_SP,0.089162,ratio,health_beauty share of context revenue (1.0 when sliced to category)
+KPI-19,Top-10 Products Revenue Share,all,0.033376,ratio,Top-10 products share within filter context
+KPI-19,Top-10 Products Revenue Share,category_health_beauty,0.186683,ratio,Top-10 products share within filter context
+KPI-19,Top-10 Products Revenue Share,month_2018_05,0.066159,ratio,Top-10 products share within filter context
+KPI-19,Top-10 Products Revenue Share,state_SP,0.029809,ratio,Top-10 products share within filter context
+KPI-20,Payment Reconciliation Net Gap,all,165318.88,BRL,Sum(payment_total - (price+freight)) over orders in context
+KPI-20,Payment Reconciliation Net Gap,category_health_beauty,-50.17,BRL,Sum(payment_total - (price+freight)) over orders in context
+KPI-20,Payment Reconciliation Net Gap,month_2018_05,4200.33,BRL,Sum(payment_total - (price+freight)) over orders in context
+KPI-20,Payment Reconciliation Net Gap,state_SP,76497.22,BRL,Sum(payment_total - (price+freight)) over orders in context
+KPI-21,RFM Scored Valid Customers,all,94990,customers,Unique valid customers in context (fact_orders)
+KPI-21,RFM Scored Valid Customers,category_health_beauty,8644,customers,Unique valid customers in context (fact_orders)
+KPI-21,RFM Scored Valid Customers,month_2018_05,6775,customers,Unique valid customers in context (fact_orders)
+KPI-21,RFM Scored Valid Customers,state_SP,39743,customers,Unique valid customers in context (fact_orders)
+KPI-22,Cohort Month-1 Retention,all,0.004516,ratio,Weighted M1 retention in context (2018-05 cohort for month_2018_05)
+KPI-22,Cohort Month-1 Retention,category_health_beauty,0.003124,ratio,Weighted M1 retention in context (2018-05 cohort for month_2018_05)
+KPI-22,Cohort Month-1 Retention,month_2018_05,0.005162,ratio,Weighted M1 retention in context (2018-05 cohort for month_2018_05)
+KPI-22,Cohort Month-1 Retention,state_SP,0.004479,ratio,Weighted M1 retention in context (2018-05 cohort for month_2018_05)

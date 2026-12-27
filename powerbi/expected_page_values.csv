@@ -1,0 +1,504 @@
+page,visual,label,value
+Page 1 - Executive Overview,"KPI Strip (Full Dataset, D-17)",Total Revenue (BRL),13494400.74
+Page 1 - Executive Overview,"KPI Strip (Full Dataset, D-17)",Total Orders,98199
+Page 1 - Executive Overview,"KPI Strip (Full Dataset, D-17)",Unique Customers,94983
+Page 1 - Executive Overview,"KPI Strip (Full Dataset, D-17)",Average Order Value (BRL),137.42
+Page 1 - Executive Overview,"KPI Strip (Full Dataset, D-17)",Late Delivery Rate (ratio),0.067731
+Page 1 - Executive Overview,"KPI Strip (Full Dataset, D-17)",Average Review Score,4.086386
+Page 1 - Executive Overview,Review Score: On-Time vs Late,On-Time Review Score,4.290386
+Page 1 - Executive Overview,Review Score: On-Time vs Late,Late Delivery Review Score,2.270491
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-01,120098.27
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-02,244959.35
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-03,368341.32
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-04,353842.98
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-05,503159.19
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-06,429916.61
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-07,492287.30
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-08,568245.79
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-09,621415.91
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-10,660179.62
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-11,1003862.14
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2017-12,742183.79
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2018-01,945456.29
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2018-02,837895.43
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2018-03,981051.06
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2018-04,993592.98
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2018-05,992871.75
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2018-06,863265.53
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2018-07,878044.27
+Page 1 - Executive Overview,Monthly Revenue Trend (2017-01..2018-08),2018-08,848860.10
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,health_beauty,1255695.13
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,watches_gifts,1198185.21
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,bed_bath_table,1035964.06
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,sports_leisure,979740.92
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,computers_accessories,904322.02
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,furniture_decor,727465.05
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,housewares,626825.80
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,cool_stuff,620770.49
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,auto,586585.73
+Page 1 - Executive Overview,Top 10 Product Categories by Revenue,garden_tools,481009.94
+Page 1 - Executive Overview,Top 10 States by Revenue,SP,5165781.70
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,SP,41130
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,SP,0.044939
+Page 1 - Executive Overview,Top 10 States by Revenue,RJ,1811484.23
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,RJ,12698
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,RJ,0.121124
+Page 1 - Executive Overview,Top 10 States by Revenue,MG,1573269.18
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,MG,11493
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,MG,0.045811
+Page 1 - Executive Overview,Top 10 States by Revenue,RS,742639.78
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,RS,5415
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,RS,0.060816
+Page 1 - Executive Overview,Top 10 States by Revenue,PR,675928.19
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,PR,4980
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,PR,0.040439
+Page 1 - Executive Overview,Top 10 States by Revenue,SC,518276.28
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,SC,3600
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,SC,0.082041
+Page 1 - Executive Overview,Top 10 States by Revenue,BA,506878.84
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,BA,3342
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,BA,0.121696
+Page 1 - Executive Overview,Top 10 States by Revenue,DF,300085.75
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,DF,2117
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,DF,0.055850
+Page 1 - Executive Overview,Top 10 States by Revenue,GO,288157.45
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,GO,1997
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,GO,0.064928
+Page 1 - Executive Overview,Top 10 States by Revenue,ES,273622.03
+Page 1 - Executive Overview,Top 10 States Tooltip - Total Orders,ES,2019
+Page 1 - Executive Overview,Top 10 States Tooltip - Late Delivery Rate,ES,0.107214
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),SP (Sao Paulo),5165781.70
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),SP (Sao Paulo),0.044939
+Page 1 - Executive Overview,Brazil State Map - Total Orders,SP (Sao Paulo),41130
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,SP (Sao Paulo),4.173200
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,SP,-23.199984
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,SP,-47.060440
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),RJ (Rio de Janeiro),1811484.23
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),RJ (Rio de Janeiro),0.121124
+Page 1 - Executive Overview,Brazil State Map - Total Orders,RJ (Rio de Janeiro),12698
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,RJ (Rio de Janeiro),3.877364
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,RJ,-22.659451
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,RJ,-43.208947
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),MG (Minas Gerais),1573269.18
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),MG (Minas Gerais),0.045811
+Page 1 - Executive Overview,Brazil State Map - Total Orders,MG (Minas Gerais),11493
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,MG (Minas Gerais),4.135053
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,MG,-19.770782
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,MG,-44.247784
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),RS (Rio Grande do Sul),742639.78
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),RS (Rio Grande do Sul),0.060816
+Page 1 - Executive Overview,Brazil State Map - Total Orders,RS (Rio Grande do Sul),5415
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,RS (Rio Grande do Sul),4.132280
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,RS,-29.446855
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,RS,-52.150996
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),PR (Parana),675928.19
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),PR (Parana),0.040439
+Page 1 - Executive Overview,Brazil State Map - Total Orders,PR (Parana),4980
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,PR (Parana),4.180187
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,PR,-24.594142
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,PR,-51.189460
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),SC (Santa Catarina),518276.28
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),SC (Santa Catarina),0.082041
+Page 1 - Executive Overview,Brazil State Map - Total Orders,SC (Santa Catarina),3600
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,SC (Santa Catarina),4.076198
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,SC,-27.238688
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,SC,-49.967026
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),BA (Bahia),506878.84
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),BA (Bahia),0.121696
+Page 1 - Executive Overview,Brazil State Map - Total Orders,BA (Bahia),3342
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,BA (Bahia),3.861635
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,BA,-13.025533
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,BA,-39.636378
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),DF (Distrito Federal),300085.75
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),DF (Distrito Federal),0.055850
+Page 1 - Executive Overview,Brazil State Map - Total Orders,DF (Distrito Federal),2117
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,DF (Distrito Federal),4.065882
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,DF,-15.788314
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,DF,-48.050321
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),GO (Goias),288157.45
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),GO (Goias),0.064928
+Page 1 - Executive Overview,Brazil State Map - Total Orders,GO (Goias),1997
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,GO (Goias),4.044865
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,GO,-16.544635
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,GO,-49.273005
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),ES (Espirito Santo),273622.03
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),ES (Espirito Santo),0.107214
+Page 1 - Executive Overview,Brazil State Map - Total Orders,ES (Espirito Santo),2019
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,ES (Espirito Santo),4.037867
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,ES,-19.978223
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,ES,-40.582108
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),PE (Pernambuco),261528.44
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),PE (Pernambuco),0.096734
+Page 1 - Executive Overview,Brazil State Map - Total Orders,PE (Pernambuco),1642
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,PE (Pernambuco),4.005508
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,PE,-8.270182
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,PE,-35.944049
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),CE (Ceara),226495.86
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),CE (Ceara),0.137393
+Page 1 - Executive Overview,Brazil State Map - Total Orders,CE (Ceara),1325
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,CE (Ceara),3.858540
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,CE,-4.628860
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,CE,-39.122960
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),PA (Para),178821.12
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),PA (Para),0.112051
+Page 1 - Executive Overview,Brazil State Map - Total Orders,PA (Para),969
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,PA (Para),3.850312
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,PA,-2.752404
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,PA,-49.502159
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),MT (Mato Grosso),156398.63
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),MT (Mato Grosso),0.060948
+Page 1 - Executive Overview,Brazil State Map - Total Orders,MT (Mato Grosso),902
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,MT (Mato Grosso),4.102222
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,MT,-14.468165
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,MT,-55.610060
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),MA (Maranhao),119604.42
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),MA (Maranhao),0.173611
+Page 1 - Executive Overview,Brazil State Map - Total Orders,MA (Maranhao),739
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,MA (Maranhao),3.759732
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,MA,-3.974278
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,MA,-44.827213
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),MS (Mato Grosso do Sul),116584.75
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),MS (Mato Grosso do Sul),0.097143
+Page 1 - Executive Overview,Brazil State Map - Total Orders,MS (Mato Grosso do Sul),707
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,MS (Mato Grosso do Sul),4.109551
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,MS,-21.034538
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,MS,-54.587446
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),PB (Paraiba),114625.21
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),PB (Paraiba),0.102913
+Page 1 - Executive Overview,Brazil State Map - Total Orders,PB (Paraiba),529
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,PB (Paraiba),4.022727
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,PB,-7.090749
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,PB,-36.213612
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),PI (Piaui),86660.09
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),PI (Piaui),0.138655
+Page 1 - Executive Overview,Brazil State Map - Total Orders,PI (Piaui),490
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,PI (Piaui),3.918367
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,PI,-6.118359
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,PI,-42.459421
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),RN (Rio Grande do Norte),83034.98
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),RN (Rio Grande do Norte),0.092827
+Page 1 - Executive Overview,Brazil State Map - Total Orders,RN (Rio Grande do Norte),482
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,RN (Rio Grande do Norte),4.106250
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,RN,-5.864743
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,RN,-36.232541
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),AL (Alagoas),80314.81
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),AL (Alagoas),0.214106
+Page 1 - Executive Overview,Brazil State Map - Total Orders,AL (Alagoas),411
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,AL (Alagoas),3.755501
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,AL,-9.703326
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,AL,-36.395047
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),SE (Sergipe),59096.94
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),SE (Sergipe),0.151786
+Page 1 - Executive Overview,Brazil State Map - Total Orders,SE (Sergipe),346
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,SE (Sergipe),3.808023
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,SE,-10.758468
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,SE,-37.201071
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),TO (Tocantins),49407.99
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),TO (Tocantins),0.098540
+Page 1 - Executive Overview,Brazil State Map - Total Orders,TO (Tocantins),278
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,TO (Tocantins),4.096774
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,TO,-9.407523
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,TO,-48.294280
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),RO (Rondonia),46150.54
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),RO (Rondonia),0.028689
+Page 1 - Executive Overview,Brazil State Map - Total Orders,RO (Rondonia),247
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,RO (Rondonia),4.051383
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,RO,-10.617659
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,RO,-62.584492
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),AM (Amazonas),22356.84
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),AM (Amazonas),0.027586
+Page 1 - Executive Overview,Brazil State Map - Total Orders,AM (Amazonas),147
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,AM (Amazonas),4.205479
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,AM,-3.464924
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,AM,-61.354330
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),AC (Acre),15982.95
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),AC (Acre),0.037500
+Page 1 - Executive Overview,Brazil State Map - Total Orders,AC (Acre),81
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,AC (Acre),4.049383
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,AC,-9.987879
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,AC,-68.309716
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),AP (Amapa),13474.30
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),AP (Amapa),0.029851
+Page 1 - Executive Overview,Brazil State Map - Total Orders,AP (Amapa),68
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,AP (Amapa),4.194030
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,AP,-0.632862
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,AP,-51.352379
+Page 1 - Executive Overview,Brazil State Map - Total Revenue (BRL),RR (Roraima),7739.44
+Page 1 - Executive Overview,Brazil State Map - Late Delivery Rate (ratio),RR (Roraima),0.121951
+Page 1 - Executive Overview,Brazil State Map - Total Orders,RR (Roraima),45
+Page 1 - Executive Overview,Brazil State Map - Average Review Score,RR (Roraima),3.608696
+Page 1 - Executive Overview,Brazil State Map - Centroid Lat,RR,2.601728
+Page 1 - Executive Overview,Brazil State Map - Centroid Lon,RR,-60.608190
+Page 2 - Revenue & Payment Intelligence,"KPI Strip (Full Dataset, D-17)",Total Revenue (BRL),13494400.74
+Page 2 - Revenue & Payment Intelligence,"KPI Strip (Full Dataset, D-17)",GMV (BRL),15735527.03
+Page 2 - Revenue & Payment Intelligence,"KPI Strip (Full Dataset, D-17)",Delivered Revenue (BRL),13221498.11
+Page 2 - Revenue & Payment Intelligence,"KPI Strip (Full Dataset, D-17)",Average Order Value (BRL),137.42
+Page 2 - Revenue & Payment Intelligence,"KPI Strip (Full Dataset, D-17)",Payment Reconciliation Net Gap (BRL),165318.88
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-01,120098.27
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-01,120098.27
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-02,365057.62
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-02,365057.62
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-03,733398.94
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-03,733398.94
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-03,0.503683
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-04,967143.65
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-04,1087241.92
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-04,-0.039361
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-05,1225343.49
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-05,1590401.11
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-05,0.421984
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-06,1286918.78
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-06,2020317.72
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-06,-0.145565
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-07,1425363.10
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-07,2512605.02
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-07,0.145076
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-08,1490449.70
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-08,3080850.81
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-08,0.154297
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-09,1681949.00
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-09,3702266.72
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-09,0.093569
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-10,1849841.32
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-10,4362446.34
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-10,0.062380
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-11,2285457.67
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-11,5366308.48
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-11,0.520589
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2017-12,2406225.55
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2017-12,6108492.27
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2017-12,-0.260672
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2018-01,2691502.22
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2018-01,945456.29
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2018-01,0.273884
+Page 2 - Revenue & Payment Intelligence,Revenue YoY Growth (2017-01..2018-08),2018-01,6.872356
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2018-02,2525535.51
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2018-02,1783351.72
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2018-02,-0.113766
+Page 2 - Revenue & Payment Intelligence,Revenue YoY Growth (2017-01..2018-08),2018-02,2.420549
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2018-03,2764402.78
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2018-03,2764402.78
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2018-03,0.170851
+Page 2 - Revenue & Payment Intelligence,Revenue YoY Growth (2017-01..2018-08),2018-03,1.663429
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2018-04,2812539.47
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2018-04,3757995.76
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2018-04,0.012784
+Page 2 - Revenue & Payment Intelligence,Revenue YoY Growth (2017-01..2018-08),2018-04,1.808005
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2018-05,2967515.79
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2018-05,4750867.51
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2018-05,-0.000726
+Page 2 - Revenue & Payment Intelligence,Revenue YoY Growth (2017-01..2018-08),2018-05,0.973276
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2018-06,2849730.26
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2018-06,5614133.04
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2018-06,-0.130537
+Page 2 - Revenue & Payment Intelligence,Revenue YoY Growth (2017-01..2018-08),2018-06,1.007984
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2018-07,2734181.55
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2018-07,6492177.31
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2018-07,0.017120
+Page 2 - Revenue & Payment Intelligence,Revenue YoY Growth (2017-01..2018-08),2018-07,0.783601
+Page 2 - Revenue & Payment Intelligence,Rolling 3-Month Revenue (2017-01..2018-08),2018-08,2590169.90
+Page 2 - Revenue & Payment Intelligence,YTD Revenue Table (2017-01..2018-08),2018-08,7341037.41
+Page 2 - Revenue & Payment Intelligence,Revenue MoM Growth (2017-03..2018-08),2018-08,-0.033238
+Page 2 - Revenue & Payment Intelligence,Revenue YoY Growth (2017-01..2018-08),2018-08,0.493826
+Page 2 - Revenue & Payment Intelligence,Payment Mix by Type (Payment Value BRL),credit_card,12350042.56
+Page 2 - Revenue & Payment Intelligence,Payment Mix Tooltip - Valid Orders,credit_card,75618
+Page 2 - Revenue & Payment Intelligence,Payment Mix by Type (Payment Value BRL),boleto,2826802.30
+Page 2 - Revenue & Payment Intelligence,Payment Mix Tooltip - Valid Orders,boleto,19539
+Page 2 - Revenue & Payment Intelligence,Payment Mix by Type (Payment Value BRL),voucher,349874.40
+Page 2 - Revenue & Payment Intelligence,Payment Mix Tooltip - Valid Orders,voucher,3745
+Page 2 - Revenue & Payment Intelligence,Payment Mix by Type (Payment Value BRL),debit_card,212417.75
+Page 2 - Revenue & Payment Intelligence,Payment Mix Tooltip - Valid Orders,debit_card,1515
+Page 3 - Product & Geographic Performance,"KPI Strip (Full Dataset, D-17)",Total Revenue (BRL),13494400.74
+Page 3 - Product & Geographic Performance,"KPI Strip (Full Dataset, D-17)",Top-10 Products Revenue (BRL),450385.85
+Page 3 - Product & Geographic Performance,"KPI Strip (Full Dataset, D-17)",Top-10 Products Revenue Share (ratio),0.033376
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,health_beauty,1255695.13
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,health_beauty,0.093053
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,watches_gifts,1198185.21
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,watches_gifts,0.088791
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,bed_bath_table,1035964.06
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,bed_bath_table,0.076770
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,sports_leisure,979740.92
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,sports_leisure,0.072604
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,computers_accessories,904322.02
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,computers_accessories,0.067015
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,furniture_decor,727465.05
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,furniture_decor,0.053909
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,housewares,626825.80
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,housewares,0.046451
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,cool_stuff,620770.49
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,cool_stuff,0.046002
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,auto,586585.73
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,auto,0.043469
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,garden_tools,481009.94
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,garden_tools,0.035645
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,toys,479808.54
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,toys,0.035556
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,baby,410312.20
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,baby,0.030406
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,perfumery,396599.31
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,perfumery,0.029390
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,telephony,322342.64
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,telephony,0.023887
+Page 3 - Product & Geographic Performance,Top 15 Categories by Revenue,office_furniture,273580.70
+Page 3 - Product & Geographic Performance,Top 15 Categories Tooltip - Contribution,office_furniture,0.020274
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,SP,5165781.70
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,SP,8629810.80
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,RJ,1811484.23
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,RJ,850204.75
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,MG,1573269.18
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,MG,1024644.40
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,RS,742639.78
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,RS,378968.55
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,PR,675928.19
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,PR,1268837.93
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,SC,518276.28
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,SC,633111.97
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,BA,506878.84
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,BA,286674.57
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,DF,300085.75
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,DF,97135.48
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,GO,288157.45
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,GO,66251.72
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Customer,ES,273622.03
+Page 3 - Product & Geographic Performance,Customer vs Seller Revenue (Top 10 States) - Seller,ES,47719.52
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"sao paulo, SP",1897854.23
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"rio de janeiro, RJ",985634.52
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"belo horizonte, MG",350592.23
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"brasilia, DF",299363.07
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"curitiba, PR",207813.78
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"porto alegre, RS",186788.31
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"campinas, SP",186686.95
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"salvador, BA",180548.73
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"guarulhos, SP",142509.79
+Page 3 - Product & Geographic Performance,Top 10 Cities Table (Revenue BRL),"niteroi, RJ",117345.32
+Page 4 - Customer & RFM Intelligence,"KPI Strip (Full Dataset, D-17)",Unique Customers,94983
+Page 4 - Customer & RFM Intelligence,"KPI Strip (Full Dataset, D-17)",Repeat Customer Rate (ratio),0.030403
+Page 4 - Customer & RFM Intelligence,"KPI Strip (Full Dataset, D-17)",RFM Customer Count,94990
+Page 4 - Customer & RFM Intelligence,"KPI Strip (Full Dataset, D-17)",Average Monetary Revenue (BRL),142.06
+Page 4 - Customer & RFM Intelligence,RFM Segments - Customer Count,Dormant One-Time,22958
+Page 4 - Customer & RFM Intelligence,RFM Segments - Monetary Revenue (BRL),Dormant One-Time,1281147.50
+Page 4 - Customer & RFM Intelligence,RFM Segments - Customer Count,Recent One-Time,22039
+Page 4 - Customer & RFM Intelligence,RFM Segments - Monetary Revenue (BRL),Recent One-Time,1225961.64
+Page 4 - Customer & RFM Intelligence,RFM Segments - Customer Count,Mid-Recency One-Time,18376
+Page 4 - Customer & RFM Intelligence,RFM Segments - Monetary Revenue (BRL),Mid-Recency One-Time,2397244.76
+Page 4 - Customer & RFM Intelligence,RFM Segments - Customer Count,Recent High-Spend One-Time,14720
+Page 4 - Customer & RFM Intelligence,RFM Segments - Monetary Revenue (BRL),Recent High-Spend One-Time,3944724.03
+Page 4 - Customer & RFM Intelligence,RFM Segments - Customer Count,At-Risk High-Spend,14009
+Page 4 - Customer & RFM Intelligence,RFM Segments - Monetary Revenue (BRL),At-Risk High-Spend,3894826.39
+Page 4 - Customer & RFM Intelligence,RFM Segments - Customer Count,Repeat Customers,1932
+Page 4 - Customer & RFM Intelligence,RFM Segments - Monetary Revenue (BRL),Repeat Customers,437686.60
+Page 4 - Customer & RFM Intelligence,RFM Segments - Customer Count,Champions / Loyal Repeaters,956
+Page 4 - Customer & RFM Intelligence,RFM Segments - Monetary Revenue (BRL),Champions / Loyal Repeaters,312809.82
+Page 4 - Customer & RFM Intelligence,Purchase Frequency Bands,1_order,92102
+Page 4 - Customer & RFM Intelligence,Purchase Frequency Bands,2_orders,2652
+Page 4 - Customer & RFM Intelligence,Purchase Frequency Bands,3plus_orders,236
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-01,0.003989
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-02,0.002367
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-03,0.005056
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-04,0.006022
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-05,0.004801
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-06,0.004513
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-07,0.005233
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-08,0.006780
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-09,0.006871
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-10,0.007058
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-11,0.005563
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2017-12,0.002206
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2018-01,0.003309
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2018-02,0.003618
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2018-03,0.004040
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2018-04,0.005823
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2018-05,0.005162
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2018-06,0.004223
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2018-07,0.005153
+Page 5 - Cohort Retention (BLOCKED in Model),SQL Reference Month-1 Retention (Blocked in PBIX),2018-08,0.000161
+Page 6 - Delivery & Customer Experience,"KPI Strip (Full Dataset, D-17)",Average Delivery Days,12.558217
+Page 6 - Delivery & Customer Experience,"KPI Strip (Full Dataset, D-17)",Late Delivery Rate (ratio),0.067731
+Page 6 - Delivery & Customer Experience,"KPI Strip (Full Dataset, D-17)",Average Delay Days,-11.875889
+Page 6 - Delivery & Customer Experience,"KPI Strip (Full Dataset, D-17)",Average Review Score,4.086386
+Page 6 - Delivery & Customer Experience,"KPI Strip (Full Dataset, D-17)",On-Time Review Score,4.290386
+Page 6 - Delivery & Customer Experience,"KPI Strip (Full Dataset, D-17)",Late Delivery Review Score,2.270491
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-01,0.029333
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-02,0.029643
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-03,0.045562
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-04,0.065567
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-05,0.029901
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-06,0.030303
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-07,0.027893
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-08,0.029096
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-09,0.043855
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-10,0.041760
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-11,0.124040
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2017-12,0.074551
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2018-01,0.057009
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2018-02,0.141266
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2018-03,0.189633
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2018-04,0.045013
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2018-05,0.065639
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2018-06,0.011647
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2018-07,0.033788
+Page 6 - Delivery & Customer Experience,Monthly Late Delivery Rate (2017-01..2018-08),2018-08,0.061880
+Page 6 - Delivery & Customer Experience,Review Score Share (1-Star & 5-Star) by Timeliness,1-Star Share (On-Time),0.066187
+Page 6 - Delivery & Customer Experience,Review Score Share (1-Star & 5-Star) by Timeliness,5-Star Share (On-Time),0.622665
+Page 6 - Delivery & Customer Experience,Review Score Share (1-Star & 5-Star) by Timeliness,1-Star Share (Late),0.537690
+Page 6 - Delivery & Customer Experience,Review Score Share (1-Star & 5-Star) by Timeliness,5-Star Share (Late),0.165335
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,AL,0.214106
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,AL,24.54
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,MA,0.173611
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,MA,21.54
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,SE,0.151786
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,SE,21.48
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,PI,0.138655
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,PI,19.46
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,CE,0.137393
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,CE,21.25
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,RR,0.121951
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,RR,29.39
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,BA,0.121696
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,BA,19.34
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,RJ,0.121124
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,RJ,15.31
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,PA,0.112051
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,PA,23.77
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,ES,0.107214
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,ES,15.80
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,PB,0.102913
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,PB,20.40
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,TO,0.098540
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,TO,17.66
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,MS,0.097143
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,MS,15.62
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,PE,0.096734
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,PE,18.44
+Page 6 - Delivery & Customer Experience,Top 15 States by Late Delivery Rate,RN,0.092827
+Page 6 - Delivery & Customer Experience,Top 15 States Tooltip - Avg Delivery Days,RN,19.28
+Page 7 - Forecast & Strategy,Backtest Model Comparison (3M Holdout WAPE),naive,0.149969
+Page 7 - Forecast & Strategy,Backtest Model Comparison (3M Holdout WAPE),drift,0.265469
+Page 7 - Forecast & Strategy,Backtest Model Comparison (3M Holdout WAPE),damped_holt,0.286802
+Page 7 - Forecast & Strategy,Backtest Model Comparison (3M Holdout WAPE),linear_trend,0.351231
+Page 7 - Forecast & Strategy,KPI Strip - Baseline 6M Forecast (naive),6M Baseline Forecast (BRL),5093160.60
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-02,244959.35
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-03,368341.32
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-04,353842.98
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-05,503159.19
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-06,429916.61
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-07,492287.30
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-08,568245.79
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-09,621415.91
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-10,660179.62
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-11,1003862.14
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2017-12,742183.79
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2018-01,945456.29
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2018-02,837895.43
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2018-03,981051.06
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2018-04,993592.98
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2018-05,992871.75
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2018-06,863265.53
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2018-07,878044.27
+Page 7 - Forecast & Strategy,Best Model (naive) Series - historical,2018-08,848860.10
+Page 7 - Forecast & Strategy,Best Model (naive) Series - forecast,2018-09,848860.10
+Page 7 - Forecast & Strategy,Best Model (naive) Series - forecast,2018-10,848860.10
+Page 7 - Forecast & Strategy,Best Model (naive) Series - forecast,2018-11,848860.10
+Page 7 - Forecast & Strategy,Best Model (naive) Series - forecast,2018-12,848860.10
+Page 7 - Forecast & Strategy,Best Model (naive) Series - forecast,2019-01,848860.10
+Page 7 - Forecast & Strategy,Best Model (naive) Series - forecast,2019-02,848860.10

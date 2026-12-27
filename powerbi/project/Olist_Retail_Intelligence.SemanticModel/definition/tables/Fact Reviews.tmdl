@@ -1,0 +1,147 @@
+table 'Fact Reviews'
+	lineageTag: 4c28a8d5-0c82-4b8e-8df3-328bdcb4a7d5
+
+	column review_id
+		dataType: string
+		lineageTag: aaf5c2ca-042f-4d41-a126-23b846de9a15
+		summarizeBy: none
+		sourceColumn: review_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_id
+		dataType: string
+		lineageTag: 043ce486-38a8-4610-b7d7-2d29911b6a7b
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 100f4ea4-eade-464d-ac74-efaf9822bbe5
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column creation_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 3f050cce-6d31-47ba-89e1-41a74906f505
+		summarizeBy: sum
+		sourceColumn: creation_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 6fcc6fdd-0f4e-4ddd-b7c4-1b319805b677
+		summarizeBy: sum
+		sourceColumn: review_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_comment
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5d893872-68f7-4d27-8c63-ad12b2e18c31
+		summarizeBy: none
+		sourceColumn: has_comment
+
+		annotation SummarizationSetBy = Automatic
+
+	column response_hours
+		dataType: double
+		lineageTag: 5954d0c9-ab66-4568-941d-2dd805595fe7
+		summarizeBy: sum
+		sourceColumn: response_hours
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column review_creation_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: d9a6ce5b-6c42-4e78-a2ed-52ab5b70d833
+		summarizeBy: none
+		sourceColumn: review_creation_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column review_answer_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 939edf33-41c1-4e6c-bf54-3b391b82cc1b
+		summarizeBy: none
+		sourceColumn: review_answer_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_latest_order_review
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: c6e1777f-36ad-450b-b662-94c216ca0211
+		summarizeBy: none
+		sourceColumn: is_latest_order_review
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: c5457831-a1b7-4fc0-908e-b69468659105
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delivered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9a4b700b-cdd6-4dcc-a4fe-4042144638b4
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e7334953-0f4b-406d-aed7-3b58528c40b9
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late_known
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 41b2948b-bfba-4571-a421-337243d54e24
+		summarizeBy: none
+		sourceColumn: is_late_known
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Delivery Status' = IF ( 'Fact Reviews'[is_late_known] = TRUE (), IF ( 'Fact Reviews'[is_late] = TRUE (), "Late", "On-time" ), BLANK () )
+		dataType: string
+		lineageTag: 9f4d8e21-3b6a-4c1f-9a8d-7c6e5b4a3d2e
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Reviews' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost", "olist_retail"),
+				  #"Navigation 1" = Source{[Schema = "dwh", Item = "fact_reviews"]}[Data],
+				  #"Choose columns" = Table.SelectColumns(#"Navigation 1", {"review_id", "order_id", "customer_key", "creation_date_key", "review_score", "has_comment", "response_hours", "review_creation_date", "review_answer_timestamp", "is_latest_order_review", "purchase_date_key", "is_delivered", "is_late", "is_late_known", "dwh.dim_customer", "dwh.dim_date(creation_date_key)", "dwh.dim_date(purchase_date_key)"})
+				in
+				  #"Choose columns"
+
+	annotation PBI_ResultType = Table
+

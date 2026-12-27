@@ -1,0 +1,14 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "97f73e48c83dae1dd458",
+    "p2_sales_intelligence",
+    "p3_products",
+    "p4_customers",
+    "p5_cohorts",
+    "p6_delivery",
+    "p7_forecast"
+  ],
+  "activePageName": "p7_forecast",
+  "landingPageName": "97f73e48c83dae1dd458"
+}

@@ -1,0 +1,46 @@
+[project]
+name = "olist-retail-intelligence-powerbi"
+version = "0.1.0"
+description = "Olist Retail Intelligence & Revenue Analytics: reproducible analytics platform on the Olist Brazilian e-commerce dataset."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["src", "tests"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+packages = ["src"]
+
+[[tool.mypy.overrides]]
+module = [
+    "pandas.*",
+    "pandera.*",
+    "psycopg2.*",
+    "sklearn.*",
+    "statsmodels.*",
+    "seaborn.*",
+    "matplotlib.*",
+]
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+markers = [
+    "requires_full_data: marks tests requiring the full Olist CSV dataset in data/raw",
+    "postgres: marks integration tests requiring a live PostgreSQL instance",
+]

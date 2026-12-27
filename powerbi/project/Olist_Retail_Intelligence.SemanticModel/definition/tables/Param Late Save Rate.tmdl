@@ -1,0 +1,31 @@
+table 'Param Late Save Rate'
+	lineageTag: ccad32fe-58a2-4e51-b8d4-8e77e3406213
+
+	measure 'Param Late Save Rate Value' = ```
+			
+			        SELECTEDVALUE ( 'Param Late Save Rate'[Param Late Save Rate], 0.20 )
+			```
+		lineageTag: 4fb4fad2-5260-4ada-aa21-ad7d6d696abe
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Param Late Save Rate'
+		lineageTag: d5aa9305-5d2d-48ca-8ded-eede9faab760
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Param Late Save Rate' = calculated
+		mode: import
+		source = GENERATESERIES(0, 1, 0.05)
+
+	annotation PBI_Id = e3c00aed9cba4bd3ab26b551e8752ffb
+

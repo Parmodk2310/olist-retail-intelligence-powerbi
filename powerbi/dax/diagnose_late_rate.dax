@@ -1,0 +1,50 @@
+// =============================================================================
+// Olist Retail Intelligence & Revenue Analytics — Late Delivery Rate Diagnostic Query
+// Status: UNVERIFIED text artifact (run in Power BI Desktop DAX Query View).
+//
+// Purpose:
+//   Diagnose row counts on `'Fact Orders'` contributing to KPI-15 Late Delivery Rate
+//   (denominator 96,470 known-date delivered orders vs 96,478 total delivered orders).
+//
+// SQL equivalents and expected warehouse counts (`olist_retail`, `dwh.fact_orders`):
+//   1. total_orders_rows:
+//      SELECT COUNT(*) FROM dwh.fact_orders;                                            -- Expected: 99,441
+//   2. delivered_rows:
+//      SELECT COUNT(*) FROM dwh.fact_orders WHERE is_delivered;                         -- Expected: 96,478
+//   3. is_late_true_rows:
+//      SELECT COUNT(*) FROM dwh.fact_orders WHERE is_late IS TRUE;                      -- Expected: 6,534
+//   4. delivered_blank_is_late_rows:
+//      SELECT COUNT(*) FROM dwh.fact_orders WHERE is_delivered AND is_late IS NULL;     -- Expected: 8
+//   5. delivered_is_late_known_rows:
+//      SELECT COUNT(*) FROM dwh.fact_orders WHERE is_delivered AND is_late_known;       -- Expected: 96,470
+//
+// Expected Late Delivery Rate (D-16): 6,534 / 96,470 = 0.06773090... (0.067731)
+// (Legacy all-delivered denominator gives 6,534 / 96,478 = 0.06772528...)
+// =============================================================================
+
+EVALUATE
+ROW (
+    "total_orders_rows", COUNTROWS ( 'Fact Orders' ),
+    "delivered_rows",
+        CALCULATE (
+            COUNTROWS ( 'Fact Orders' ),
+            'Fact Orders'[is_delivered] = TRUE ()
+        ),
+    "is_late_true_rows",
+        CALCULATE (
+            COUNTROWS ( 'Fact Orders' ),
+            'Fact Orders'[is_late] = TRUE ()
+        ),
+    "delivered_blank_is_late_rows",
+        CALCULATE (
+            COUNTROWS ( 'Fact Orders' ),
+            'Fact Orders'[is_delivered] = TRUE (),
+            ISBLANK ( 'Fact Orders'[is_late] )
+        ),
+    "delivered_is_late_known_rows",
+        CALCULATE (
+            COUNTROWS ( 'Fact Orders' ),
+            'Fact Orders'[is_delivered] = TRUE (),
+            'Fact Orders'[is_late_known] = TRUE ()
+        )
+)

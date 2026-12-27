@@ -1,0 +1,80 @@
+{
+  "name": "Olist Retail Intelligence (Accessible Okabe-Ito)",
+  "dataColors": [
+    "#1F4E78",
+    "#0072B2",
+    "#E69F00",
+    "#009E73",
+    "#D55E00",
+    "#CC79A7",
+    "#56B4E9",
+    "#4A5568"
+  ],
+  "background": "#F7FAFC",
+  "foreground": "#1A202C",
+  "tableAccent": "#1F4E78",
+  "good": "#009E73",
+  "neutral": "#4A5568",
+  "bad": "#D55E00",
+  "maximum": "#1F4E78",
+  "center": "#56B4E9",
+  "minimum": "#E2E8F0",
+  "textClasses": {
+    "callout": {
+      "fontSize": 24,
+      "fontFace": "Segoe UI",
+      "color": "#1A202C"
+    },
+    "title": {
+      "fontSize": 14,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1A202C"
+    },
+    "header": {
+      "fontSize": 11,
+      "fontFace": "Segoe UI Semibold",
+      "color": "#1A202C"
+    },
+    "label": {
+      "fontSize": 10,
+      "fontFace": "Segoe UI",
+      "color": "#2D3748"
+    }
+  },
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#FFFFFF" } },
+            "transparency": 0
+          }
+        ],
+        "border": [
+          {
+            "show": true,
+            "color": { "solid": { "color": "#CBD5E0" } },
+            "radius": 6
+          }
+        ],
+        "title": [
+          {
+            "fontColor": { "solid": { "color": "#1A202C" } },
+            "fontFamily": "Segoe UI Semibold",
+            "fontSize": 13
+          }
+        ]
+      }
+    },
+    "page": {
+      "*": {
+        "background": [
+          {
+            "color": { "solid": { "color": "#F7FAFC" } },
+            "transparency": 0
+          }
+        ]
+      }
+    }
+  }
+}

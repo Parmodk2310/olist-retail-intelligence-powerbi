@@ -1,0 +1,117 @@
+table 'Forecast Monthly'
+	lineageTag: 5434947b-a703-457f-8538-5c932ee85537
+
+	column year_month
+		dataType: string
+		lineageTag: b940a7ef-491c-4249-b39d-69e900387c34
+		summarizeBy: none
+		sourceColumn: year_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_name
+		dataType: string
+		lineageTag: ab4c78fc-ba90-457b-a445-62597427a64c
+		summarizeBy: none
+		sourceColumn: model_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column series_type
+		dataType: string
+		lineageTag: 6fbc8fbc-aba9-4faa-ad9e-9f53c1950d5e
+		summarizeBy: none
+		sourceColumn: series_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column actual_revenue
+		dataType: double
+		lineageTag: 8aa97b1e-7323-4031-bbbb-260e23145d70
+		summarizeBy: sum
+		sourceColumn: actual_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column point_forecast
+		dataType: double
+		lineageTag: 93cd9458-d46b-4b56-9de8-f3927f24c779
+		summarizeBy: sum
+		sourceColumn: point_forecast
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lower_80
+		dataType: double
+		lineageTag: eb47afdc-1db9-4c06-a014-3e125f610925
+		summarizeBy: sum
+		sourceColumn: lower_80
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upper_80
+		dataType: double
+		lineageTag: 193479ff-299e-463f-9ba7-4d3a822b6962
+		summarizeBy: sum
+		sourceColumn: upper_80
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column lower_95
+		dataType: double
+		lineageTag: d3945229-2124-4ce6-b584-f2cf25b9b20b
+		summarizeBy: sum
+		sourceColumn: lower_95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column upper_95
+		dataType: double
+		lineageTag: eee79e9d-a9d7-47e1-a615-08f120de8833
+		summarizeBy: sum
+		sourceColumn: upper_95
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column backtest_wape
+		dataType: double
+		lineageTag: be51500e-cc4d-4eb7-a3fe-90094453b80f
+		summarizeBy: sum
+		sourceColumn: backtest_wape
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_best_model
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 28052668-e8fd-4ee9-88d7-647cd50491d3
+		summarizeBy: none
+		sourceColumn: is_best_model
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Forecast Monthly' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost", "olist_retail"),
+				  #"Navigation 1" = Source{[Schema = "dwh", Item = "forecast_monthly"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

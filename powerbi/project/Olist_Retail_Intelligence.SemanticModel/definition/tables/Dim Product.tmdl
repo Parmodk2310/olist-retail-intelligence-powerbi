@@ -1,0 +1,150 @@
+table 'Dim Product'
+	lineageTag: 594587c5-5790-4f2b-b1ab-d64e8fa1ba6b
+
+	column product_key
+		dataType: int64
+		formatString: 0
+		lineageTag: b2a652f4-cf0c-4098-a8ba-917b8811ebfc
+		summarizeBy: none
+		sourceColumn: product_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_id
+		dataType: string
+		lineageTag: 8a79f513-1258-493d-807b-69a5178ab609
+		summarizeBy: none
+		sourceColumn: product_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_category_name
+		dataType: string
+		lineageTag: d5b12ae6-03a8-4378-8ad6-fb867a3ea02f
+		summarizeBy: none
+		sourceColumn: product_category_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column category_english
+		dataType: string
+		lineageTag: f3d0df5e-6417-4148-9dcc-f068ad43252a
+		summarizeBy: none
+		sourceColumn: category_english
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_category_missing
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f3675af4-b850-42a2-8fa5-1899eeb352c2
+		summarizeBy: none
+		sourceColumn: is_category_missing
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_category_untranslated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2c5e1dfe-992c-4856-b4a1-14107b5a1fbb
+		summarizeBy: none
+		sourceColumn: is_category_untranslated
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_name_length
+		dataType: int64
+		formatString: 0
+		lineageTag: 8a56d678-e432-4d2c-aa27-1286ad49b816
+		summarizeBy: none
+		sourceColumn: product_name_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_description_length
+		dataType: int64
+		formatString: 0
+		lineageTag: b66146d6-5575-4df8-b554-edf006f41073
+		summarizeBy: none
+		sourceColumn: product_description_length
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_photos_qty
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c109b23-1fa3-4e6d-8870-73b7efd44e2f
+		summarizeBy: none
+		sourceColumn: product_photos_qty
+
+		annotation SummarizationSetBy = Automatic
+
+	column product_weight_g
+		dataType: double
+		lineageTag: a651c36e-51c8-4424-8622-4a020fa1e0a1
+		summarizeBy: none
+		sourceColumn: product_weight_g
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_length_cm
+		dataType: double
+		lineageTag: 2b3b60a8-9ddb-44a3-bd45-7c683e9ada04
+		summarizeBy: none
+		sourceColumn: product_length_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_height_cm
+		dataType: double
+		lineageTag: 1d3927d1-f375-4833-8af9-1868840ffaa6
+		summarizeBy: none
+		sourceColumn: product_height_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column product_width_cm
+		dataType: double
+		lineageTag: 171d9420-dde0-4cd8-9614-782f2ee3d376
+		summarizeBy: none
+		sourceColumn: product_width_cm
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column has_missing_dimensions
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8200d5fb-e4d4-458f-b616-e033044602ba
+		summarizeBy: none
+		sourceColumn: has_missing_dimensions
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_nonpositive_dimensions
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 5a56b6de-0592-4ef0-9524-94daa5b07450
+		summarizeBy: none
+		sourceColumn: has_nonpositive_dimensions
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Product' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost", "olist_retail"),
+				  #"Navigation 1" = Source{[Schema = "dwh", Item = "dim_product"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

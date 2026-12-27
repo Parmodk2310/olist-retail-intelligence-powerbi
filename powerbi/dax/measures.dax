@@ -1,0 +1,245 @@
+// =============================================================================
+// Olist Retail Intelligence & Revenue Analytics — DAX Measure Library
+// Place all measures in a dedicated `_Measures` table with display folders.
+// Matches `docs/DAX_LIBRARY.md`, `docs/KPI_DEFINITIONS.md`, and `powerbi/expected_kpis.csv`.
+// =============================================================================
+
+// -----------------------------------------------------------------------------
+// Display Folder: 1 Core
+// -----------------------------------------------------------------------------
+
+Total Revenue =
+CALCULATE (
+    SUM ( 'Fact Order Items'[price] ),
+    'Fact Order Items'[is_revenue_order] = TRUE ()
+)
+
+GMV =
+CALCULATE (
+    SUM ( 'Fact Order Items'[price] ) + SUM ( 'Fact Order Items'[freight_value] ),
+    'Fact Order Items'[is_revenue_order] = TRUE ()
+)
+
+Delivered Revenue =
+CALCULATE (
+    SUM ( 'Fact Order Items'[price] ),
+    'Fact Order Items'[is_delivered] = TRUE ()
+)
+
+Total Orders =
+CALCULATE (
+    DISTINCTCOUNT ( 'Fact Order Items'[order_id] ),
+    'Fact Order Items'[is_revenue_order] = TRUE ()
+)
+
+Average Order Value =
+DIVIDE ( [Total Revenue], [Total Orders] )
+
+Unique Customers =
+CALCULATE (
+    DISTINCTCOUNT ( 'Fact Order Items'[customer_key] ),
+    'Fact Order Items'[is_revenue_order] = TRUE ()
+)
+
+// -----------------------------------------------------------------------------
+// Display Folder: 2 Time Intelligence
+// Requires `Dim Date` marked as Date Table on `Dim Date[date]`.
+// Apply `Dim Date[is_analysis_window] = TRUE ()` as report-level filter on trend pages (D-08).
+// -----------------------------------------------------------------------------
+
+Revenue Previous Month =
+CALCULATE ( [Total Revenue], DATEADD ( 'Dim Date'[date], -1, MONTH ) )
+
+Revenue MoM Growth =
+VAR Prev = [Revenue Previous Month]
+RETURN
+    IF ( NOT ISBLANK ( Prev ) && Prev <> 0, DIVIDE ( [Total Revenue] - Prev, Prev ) )
+
+Revenue Previous Year =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( 'Dim Date'[date] ) )
+
+Revenue YoY Growth =
+VAR Prev = [Revenue Previous Year]
+RETURN
+    IF ( NOT ISBLANK ( Prev ) && Prev <> 0, DIVIDE ( [Total Revenue] - Prev, Prev ) )
+
+YTD Revenue =
+TOTALYTD ( [Total Revenue], 'Dim Date'[date] )
+
+Rolling 3-Month Revenue =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD ( 'Dim Date'[date], MAX ( 'Dim Date'[date] ), -3, MONTH )
+)
+
+// -----------------------------------------------------------------------------
+// Display Folder: 3 Customer
+// -----------------------------------------------------------------------------
+
+Repeat Customer Rate =
+VAR CustomersInContext = VALUES ( 'Fact Orders'[customer_key] )
+VAR Repeaters =
+    COUNTROWS (
+        FILTER (
+            CustomersInContext,
+            CALCULATE (
+                DISTINCTCOUNT ( 'Fact Orders'[order_id] ),
+                'Fact Orders'[is_revenue_order] = TRUE ()
+            ) >= 2
+        )
+    )
+VAR TotalValid =
+    COUNTROWS (
+        FILTER (
+            CustomersInContext,
+            CALCULATE (
+                DISTINCTCOUNT ( 'Fact Orders'[order_id] ),
+                'Fact Orders'[is_revenue_order] = TRUE ()
+            ) >= 1
+        )
+    )
+RETURN
+    DIVIDE ( Repeaters, TotalValid )
+
+RFM Customer Count =
+COUNTROWS ( 'Customer RFM' )
+
+// -----------------------------------------------------------------------------
+// Display Folder: 4 Delivery & Experience
+// Date-level lateness per D-13 (`is_late` precomputed in SQL dwh.fact_orders).
+// -----------------------------------------------------------------------------
+
+Average Delivery Days =
+CALCULATE (
+    AVERAGE ( 'Fact Orders'[delivery_days] ),
+    'Fact Orders'[is_delivered] = TRUE ()
+)
+
+Late Delivery Rate =
+// D-16: uses NOT NULL Fact Orders[is_late_known] = TRUE () so DAX never relies on BLANK semantics.
+VAR KnownDeliveries =
+    CALCULATE (
+        COUNTROWS ( 'Fact Orders' ),
+        'Fact Orders'[is_late_known] = TRUE ()
+    )
+VAR LateDeliveries =
+    CALCULATE (
+        COUNTROWS ( 'Fact Orders' ),
+        'Fact Orders'[is_late_known] = TRUE (),
+        'Fact Orders'[is_late] = TRUE ()
+    )
+RETURN
+    IF (
+        KnownDeliveries > 0,
+        DIVIDE ( COALESCE ( LateDeliveries, 0 ), KnownDeliveries )
+    )
+
+Average Delay Days =
+CALCULATE (
+    AVERAGE ( 'Fact Orders'[delay_days] ),
+    'Fact Orders'[is_delivered] = TRUE ()
+)
+
+// Review KPIs use purchase date as the active date basis (Fact Reviews[purchase_date_key] -> Dim Date[date_key]).
+Average Review Score =
+CALCULATE (
+    AVERAGE ( 'Fact Reviews'[review_score] ),
+    'Fact Reviews'[is_latest_order_review] = TRUE ()
+)
+
+On-Time Review Score =
+// D-16: filters NOT NULL Fact Reviews[is_late_known] = TRUE () so DAX never coerces BLANK() to FALSE().
+CALCULATE (
+    [Average Review Score],
+    'Fact Reviews'[is_late_known] = TRUE (),
+    'Fact Reviews'[is_late] = FALSE ()
+)
+
+Late Delivery Review Score =
+CALCULATE (
+    [Average Review Score],
+    'Fact Reviews'[is_late_known] = TRUE (),
+    'Fact Reviews'[is_late] = TRUE ()
+)
+
+// -----------------------------------------------------------------------------
+// Display Folder: 5 Product & Reconciliation
+// -----------------------------------------------------------------------------
+
+Category Revenue Contribution =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALLSELECTED ( 'Dim Product'[category_english] ) )
+)
+
+Revenue Rank (Product) =
+RANKX ( ALLSELECTED ( 'Dim Product'[product_id] ), [Total Revenue], , DESC, DENSE )
+
+Top-10 Products Revenue =
+CALCULATE (
+    [Total Revenue],
+    TOPN ( 10, ALLSELECTED ( 'Dim Product'[product_id] ), [Total Revenue], DESC )
+)
+
+Top-10 Products Revenue Share =
+DIVIDE ( [Top-10 Products Revenue], [Total Revenue] )
+
+Payment Reconciliation Net Gap =
+SUMX (
+    'Fact Orders',
+    'Fact Orders'[payment_total]
+        - ( 'Fact Orders'[order_price_total] + 'Fact Orders'[order_freight_total] )
+)
+
+// -----------------------------------------------------------------------------
+// Display Folder: 6 Titles, Geography & Simulated Scenarios
+// -----------------------------------------------------------------------------
+
+Seller Geography Revenue =
+CALCULATE (
+    [Total Revenue],
+    USERELATIONSHIP ( 'Fact Order Items'[seller_geography_key], 'Dim Geography'[geography_key] )
+)
+
+Title - Revenue Trend =
+"Monthly Revenue ("
+    & FORMAT ( MIN ( 'Dim Date'[date] ), "mmm yyyy" )
+    & " to "
+    & FORMAT ( MAX ( 'Dim Date'[date] ), "mmm yyyy" )
+    & ")"
+
+Title - State =
+"Performance: "
+    & IF (
+        HASONEVALUE ( 'Dim Customer'[customer_state] ),
+        SELECTEDVALUE ( 'Dim Customer'[customer_state] ),
+        "All States"
+    )
+
+Simulated Scenario Uplift BRL =
+// Uses Page 7 What-If Parameters ([Param Repeat Lift pp Value], [Param Late Reduction pp Value], [Param Late Save Rate Value]) clearly marked Simulated.
+// Verified on `olist_retail`: COUNT(DISTINCT customer_key) = COUNT(DISTINCT customer_unique_id) = 94,990 (`dim_customer` is 1:1 per D-03).
+// `[Param Late Save Rate Value]` (default 0.20) is an Assumption, not a measured value (see docs/KPI_DEFINITIONS.md).
+VAR ValidCustomerBase =
+    CALCULATE (
+        DISTINCTCOUNT ( 'Fact Orders'[customer_key] ),
+        'Fact Orders'[is_revenue_order] = TRUE ()
+    )
+VAR HorizonShareOfWindow = 6.0 / 20.0  // Assumption, not a measured value: 6-month forecast horizon vs 20-month historical window
+VAR HorizonRev =
+    CALCULATE (
+        SUM ( 'Forecast Monthly'[point_forecast] ),
+        'Forecast Monthly'[is_best_model] = TRUE (),
+        'Forecast Monthly'[series_type] = "forecast"
+    )
+VAR RepeatLiftOrders = ValidCustomerBase * ( [Param Repeat Lift pp Value] / 100.0 ) * HorizonShareOfWindow
+VAR LateSavedOrders = DIVIDE ( HorizonRev, [Average Order Value] ) * ( [Param Late Reduction pp Value] / 100.0 ) * [Param Late Save Rate Value]
+RETURN
+    ( RepeatLiftOrders + LateSavedOrders ) * [Average Order Value]
+
+Simulated Projected Revenue =
+CALCULATE (
+    SUM ( 'Forecast Monthly'[point_forecast] ),
+    'Forecast Monthly'[is_best_model] = TRUE (),
+    'Forecast Monthly'[series_type] = "forecast"
+) + [Simulated Scenario Uplift BRL]

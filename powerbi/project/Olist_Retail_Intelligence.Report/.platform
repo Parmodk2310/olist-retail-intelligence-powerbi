@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Olist_Retail_Intelligence"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "c41f8994-8911-4f61-b21b-222daa09324e"
+  }
+}

@@ -1,0 +1,31 @@
+table 'Param Repeat Lift pp'
+	lineageTag: 91e3e4e1-c65f-47c3-b711-6bb8c8ba2236
+
+	measure 'Param Repeat Lift pp Value' = ```
+			
+			        SELECTEDVALUE ( 'Param Repeat Lift pp'[Param Repeat Lift pp], 0 )
+			```
+		lineageTag: 40e4ecce-6670-493c-a586-36d5d2206143
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Param Repeat Lift pp'
+		lineageTag: 857d04f4-a2bc-42d6-a902-cd108653cba8
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Param Repeat Lift pp' = calculated
+		mode: import
+		source = GENERATESERIES(0, 5, 0.5)
+
+	annotation PBI_Id = 242c2d99af9a48f4a69994fff382b8ef
+

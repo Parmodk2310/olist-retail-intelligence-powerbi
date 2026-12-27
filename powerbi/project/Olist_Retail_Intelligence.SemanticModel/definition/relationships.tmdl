@@ -1,0 +1,94 @@
+relationship 87d2c795-7878-2a2a-305f-a81607b5349d
+	fromColumn: 'Fact Order Items'.purchase_date_key
+	toColumn: 'Dim Date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 59c3b1ef-c330-55ec-5bbe-c5bd86b38f21
+	fromColumn: 'Fact Orders'.purchase_date_key
+	toColumn: 'Dim Date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5d576ffa-e429-08c9-2723-ede98ddcd8b0
+	fromColumn: 'Fact Payments'.purchase_date_key
+	toColumn: 'Dim Date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 5735f6ee-be3a-8ecf-d0f1-50c9e408b2af
+	isActive: false
+	fromColumn: 'Fact Reviews'.creation_date_key
+	toColumn: 'Dim Date'.date_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 05412ab3-66fe-4d23-5b9b-3e796369261c
+	fromColumn: 'Fact Order Items'.customer_key
+	toColumn: 'Dim Customer'.customer_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship eb393693-2b09-746a-1bd1-f74af11534b7
+	fromColumn: 'Fact Orders'.customer_key
+	toColumn: 'Dim Customer'.customer_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 9bb98ede-69e3-38db-1991-d4ef6b639737
+	fromColumn: 'Fact Payments'.customer_key
+	toColumn: 'Dim Customer'.customer_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship a0467efa-858f-a6af-0e67-441da69dc9a5
+	fromColumn: 'Fact Reviews'.customer_key
+	toColumn: 'Dim Customer'.customer_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 98374408-3d0f-2bee-a76a-1f5bb2c8ce3c
+	fromColumn: 'Fact Order Items'.product_key
+	toColumn: 'Dim Product'.product_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship f3027e1a-f78c-c104-d3b6-dde8e0aa475d
+	fromColumn: 'Fact Order Items'.seller_key
+	toColumn: 'Dim Seller'.seller_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 8fc31a89-44a6-847e-4f8c-e523c3c871b4
+	fromColumn: 'Fact Order Items'.customer_geography_key
+	toColumn: 'Dim Geography'.geography_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 0cdd1385-5d8a-71ee-e0e5-2eefbccfb238
+	isActive: false
+	fromColumn: 'Fact Order Items'.seller_geography_key
+	toColumn: 'Dim Geography'.geography_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 30518fa1-26c7-e5d0-3b08-a0859eb442d1
+	fromColumn: 'Fact Orders'.customer_geography_key
+	toColumn: 'Dim Geography'.geography_key
+
+	annotation PBI_IsFromSource = FS
+
+relationship 21706df2-e7c4-0e4f-ec6c-26df8d1d19f3
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: 'Customer RFM'.customer_unique_id
+	toColumn: 'Dim Customer'.customer_unique_id
+
+relationship 717a79b3-10f7-b4fe-dd71-f3d0f432b8e2
+	fromColumn: 'Fact Reviews'.purchase_date_key
+	toColumn: 'Dim Date'.date_key
+
+relationship 6072d16d-a8cd-7638-307e-08065fcd7e35
+	fromColumn: 'Dim Customer'.customer_state
+	toColumn: 'State Map'.state_code
+

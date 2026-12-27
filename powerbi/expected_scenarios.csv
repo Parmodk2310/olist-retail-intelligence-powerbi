@@ -1,0 +1,7 @@
+case_id,repeat_lift_pp,late_reduction_pp,late_save_rate,baseline_forecast_brl,customer_base,aov_brl,horizon_share,expected_uplift_brl,expected_projected_revenue_brl,data_label
+SCN-VAL-01,0.0,0.0,0.2,5093160.6,94990,137.418922,0.3,0.0,5093160.6,"Simulated, assumption-driven"
+SCN-VAL-02,2.0,2.0,0.2,5093160.6,94990,137.418922,0.3,98693.18,5191853.78,"Simulated, assumption-driven"
+SCN-VAL-03,5.0,5.0,0.2,5093160.6,94990,137.418922,0.3,246732.96,5339893.56,"Simulated, assumption-driven"
+SCN-VAL-04,2.0,0.0,0.2,5093160.6,94990,137.418922,0.3,78320.54,5171481.14,"Simulated, assumption-driven"
+SCN-VAL-05,0.0,2.0,0.2,5093160.6,94990,137.418922,0.3,20372.64,5113533.24,"Simulated, assumption-driven"
+SCN-VAL-06,2.0,2.0,0.0,5093160.6,94990,137.418922,0.3,78320.54,5171481.14,"Simulated, assumption-driven"

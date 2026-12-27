@@ -1,0 +1,96 @@
+// =============================================================================
+// Olist Retail Intelligence & Revenue Analytics — Page 7 Scenario Validation Query
+// Status: UNVERIFIED until run in Power BI Desktop DAX Query View.
+//
+// Purpose:
+//   Evaluate `[Simulated Scenario Uplift BRL]` and `[Simulated Projected Revenue]`
+//   across the 6 verification cases in `powerbi/expected_scenarios.csv` in one
+//   copyable table (`case_id`, uplift, projected), overriding the 3 What-If
+//   parameter `Value` measures to read each case's filter context cleanly.
+//
+// Prerequisites:
+//   1. Create the 3 Page 7 What-If parameters (`powerbi/WHATIF_PARAMETERS.md`).
+//   2. Apply `powerbi/dax/measures_dax_query_view.dax` and
+//      `powerbi/dax/measures_scenarios_dax_query_view.dax`.
+//   3. Paste into DAX Query View, click Run, copy the 6-row grid (with headers),
+//      save to `powerbi/dax_scenarios_results.csv`, and run:
+//      `.\.venv\Scripts\python.exe -m src.validation.compare_powerbi_scenarios`
+// =============================================================================
+
+DEFINE
+    MEASURE 'Param Repeat Lift pp'[Param Repeat Lift pp Value] =
+        SELECTEDVALUE ( 'Param Repeat Lift pp'[Param Repeat Lift pp], 0 )
+    MEASURE 'Param Late Reduction pp'[Param Late Reduction pp Value] =
+        SELECTEDVALUE ( 'Param Late Reduction pp'[Param Late Reduction pp], 0 )
+    MEASURE 'Param Late Save Rate'[Param Late Save Rate Value] =
+        SELECTEDVALUE ( 'Param Late Save Rate'[Param Late Save Rate], 0.20 )
+
+EVALUATE
+UNION (
+    // SCN-VAL-01: (repeat_lift_pp=0, late_reduction_pp=0, save_rate=0.2)
+    CALCULATETABLE (
+        ROW (
+            "case_id", "SCN-VAL-01",
+            "Simulated Scenario Uplift BRL", [Simulated Scenario Uplift BRL],
+            "Simulated Projected Revenue", [Simulated Projected Revenue]
+        ),
+        FILTER ( ALL ( 'Param Repeat Lift pp'[Param Repeat Lift pp] ), ABS ( 'Param Repeat Lift pp'[Param Repeat Lift pp] - 0 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Reduction pp'[Param Late Reduction pp] ), ABS ( 'Param Late Reduction pp'[Param Late Reduction pp] - 0 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Save Rate'[Param Late Save Rate] ), ABS ( 'Param Late Save Rate'[Param Late Save Rate] - 0.2 ) < 0.0001 )
+    ),
+    // SCN-VAL-02: (repeat_lift_pp=2, late_reduction_pp=2, save_rate=0.2)
+    CALCULATETABLE (
+        ROW (
+            "case_id", "SCN-VAL-02",
+            "Simulated Scenario Uplift BRL", [Simulated Scenario Uplift BRL],
+            "Simulated Projected Revenue", [Simulated Projected Revenue]
+        ),
+        FILTER ( ALL ( 'Param Repeat Lift pp'[Param Repeat Lift pp] ), ABS ( 'Param Repeat Lift pp'[Param Repeat Lift pp] - 2 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Reduction pp'[Param Late Reduction pp] ), ABS ( 'Param Late Reduction pp'[Param Late Reduction pp] - 2 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Save Rate'[Param Late Save Rate] ), ABS ( 'Param Late Save Rate'[Param Late Save Rate] - 0.2 ) < 0.0001 )
+    ),
+    // SCN-VAL-03: (repeat_lift_pp=5, late_reduction_pp=5, save_rate=0.2)
+    CALCULATETABLE (
+        ROW (
+            "case_id", "SCN-VAL-03",
+            "Simulated Scenario Uplift BRL", [Simulated Scenario Uplift BRL],
+            "Simulated Projected Revenue", [Simulated Projected Revenue]
+        ),
+        FILTER ( ALL ( 'Param Repeat Lift pp'[Param Repeat Lift pp] ), ABS ( 'Param Repeat Lift pp'[Param Repeat Lift pp] - 5 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Reduction pp'[Param Late Reduction pp] ), ABS ( 'Param Late Reduction pp'[Param Late Reduction pp] - 5 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Save Rate'[Param Late Save Rate] ), ABS ( 'Param Late Save Rate'[Param Late Save Rate] - 0.2 ) < 0.0001 )
+    ),
+    // SCN-VAL-04: (repeat_lift_pp=2, late_reduction_pp=0, save_rate=0.2)
+    CALCULATETABLE (
+        ROW (
+            "case_id", "SCN-VAL-04",
+            "Simulated Scenario Uplift BRL", [Simulated Scenario Uplift BRL],
+            "Simulated Projected Revenue", [Simulated Projected Revenue]
+        ),
+        FILTER ( ALL ( 'Param Repeat Lift pp'[Param Repeat Lift pp] ), ABS ( 'Param Repeat Lift pp'[Param Repeat Lift pp] - 2 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Reduction pp'[Param Late Reduction pp] ), ABS ( 'Param Late Reduction pp'[Param Late Reduction pp] - 0 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Save Rate'[Param Late Save Rate] ), ABS ( 'Param Late Save Rate'[Param Late Save Rate] - 0.2 ) < 0.0001 )
+    ),
+    // SCN-VAL-05: (repeat_lift_pp=0, late_reduction_pp=2, save_rate=0.2)
+    CALCULATETABLE (
+        ROW (
+            "case_id", "SCN-VAL-05",
+            "Simulated Scenario Uplift BRL", [Simulated Scenario Uplift BRL],
+            "Simulated Projected Revenue", [Simulated Projected Revenue]
+        ),
+        FILTER ( ALL ( 'Param Repeat Lift pp'[Param Repeat Lift pp] ), ABS ( 'Param Repeat Lift pp'[Param Repeat Lift pp] - 0 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Reduction pp'[Param Late Reduction pp] ), ABS ( 'Param Late Reduction pp'[Param Late Reduction pp] - 2 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Save Rate'[Param Late Save Rate] ), ABS ( 'Param Late Save Rate'[Param Late Save Rate] - 0.2 ) < 0.0001 )
+    ),
+    // SCN-VAL-06: (repeat_lift_pp=2, late_reduction_pp=2, save_rate=0)
+    CALCULATETABLE (
+        ROW (
+            "case_id", "SCN-VAL-06",
+            "Simulated Scenario Uplift BRL", [Simulated Scenario Uplift BRL],
+            "Simulated Projected Revenue", [Simulated Projected Revenue]
+        ),
+        FILTER ( ALL ( 'Param Repeat Lift pp'[Param Repeat Lift pp] ), ABS ( 'Param Repeat Lift pp'[Param Repeat Lift pp] - 2 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Reduction pp'[Param Late Reduction pp] ), ABS ( 'Param Late Reduction pp'[Param Late Reduction pp] - 2 ) < 0.0001 ),
+        FILTER ( ALL ( 'Param Late Save Rate'[Param Late Save Rate] ), ABS ( 'Param Late Save Rate'[Param Late Save Rate] - 0 ) < 0.0001 )
+    )
+)

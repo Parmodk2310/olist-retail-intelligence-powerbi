@@ -1,0 +1,186 @@
+// =============================================================================
+// Olist Retail Intelligence & Revenue Analytics â€” Single-Query 4-Context Validation
+// Status: UNVERIFIED text artifact (execute in Power BI Desktop DAX Query View).
+// Purpose:
+//   Single EVALUATE UNION(...) query returning one 4-row table (`all`,
+//   `month_2018_05`, `state_SP`, `category_health_beauty`) covering all 23 KPIs
+//   backed by `_Measures`, so results can be copied from Power BI in one step
+//   and saved/pasted into `powerbi/dax_results.csv` for `compare_powerbi_kpis.py`.
+//
+// Coverage note:
+//   - Includes KPI-01..KPI-21 (including KPI-17b and KPI-17c) = 23 KPIs.
+//   - Excludes KPI-22 (Cohort Month-1 Retention: SQL/Python only; no DAX measure).
+//   - Excludes Page 7 Simulated measures (not part of `expected_kpis.csv`).
+//
+// Filter table mapping (no fact-to-fact relationships, D-11):
+//   - Date filters (`2018-05`, `2018-08`, `is_analysis_window`): `'Dim Date'`
+//     (filters `'Fact Order Items'`, `'Fact Orders'`, and `'Fact Reviews'` via active
+//     `purchase_date_key -> Dim Date[date_key]` relationships).
+//   - State filter (`SP`, D-19):
+//       * `'Dim Customer'[customer_state] = "SP"` (or `'State Map'[state_code] = "SP"`)
+//         filters `'Fact Order Items'`, `'Fact Orders'`, `'Fact Payments'`, `'Fact Reviews'`,
+//         and `'Customer RFM'` uniformly via `'Dim Customer'` (no mixed `Dim Geography[state]`
+//         split; eliminates the 1,914.48 BRL customer_unique_id state gap).
+//   - Category filter (`health_beauty`):
+//       * `'Dim Product'[category_english] = "health_beauty"` filters `'Fact Order Items'`.
+//       * Because `'Dim Product'` does not filter `'Fact Orders'` or `'Fact Reviews'` (D-11),
+//         order/review KPIs in `category_health_beauty` bridge item `order_id`s via `TREATAS`
+//         (matching SQL CTE `hb_orders` in `sql/kpis/08_expected_kpis_4_contexts.sql`).
+//   - RFM Customer Count (`KPI-21`):
+//       * `'Customer RFM'` is a static all-time snapshot joined only to `'Dim Customer'`;
+//         filtered contexts bridge valid customers from `'Fact Orders'`/`'Fact Order Items'`
+//         onto `'Dim Customer'[customer_key]` via `TREATAS`.
+// =============================================================================
+
+EVALUATE
+VAR HbOrders =
+    CALCULATETABLE (
+        VALUES ( 'Fact Order Items'[order_id] ),
+        'Dim Product'[category_english] = "health_beauty"
+    )
+VAR HbValidCustomers =
+    CALCULATETABLE (
+        VALUES ( 'Fact Order Items'[customer_key] ),
+        'Fact Order Items'[is_revenue_order] = TRUE (),
+        'Dim Product'[category_english] = "health_beauty"
+    )
+RETURN
+UNION (
+    // Context 1: all (`'Dim Date'` ref `2018-08` + `is_analysis_window` for Time Intelligence; `'Dim Product'` numerator for KPI-18)
+    ROW (
+        "filter_context", "all",
+        "Total Revenue", [Total Revenue],
+        "GMV", [GMV],
+        "Delivered Revenue", [Delivered Revenue],
+        "Total Orders", [Total Orders],
+        "Average Order Value", [Average Order Value],
+        "Unique Customers", [Unique Customers],
+        "Revenue Previous Month", CALCULATE ( [Revenue Previous Month], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+        "Revenue MoM Growth", CALCULATE ( [Revenue MoM Growth], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+        "Revenue Previous Year", CALCULATE ( [Revenue Previous Year], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+        "Revenue YoY Growth", CALCULATE ( [Revenue YoY Growth], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+        "YTD Revenue", CALCULATE ( [YTD Revenue], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+        "Rolling 3-Month Revenue", CALCULATE ( [Rolling 3-Month Revenue], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+        "Repeat Customer Rate", [Repeat Customer Rate],
+        "Average Delivery Days", [Average Delivery Days],
+        "Late Delivery Rate", [Late Delivery Rate],
+        "Average Delay Days", [Average Delay Days],
+        "Average Review Score", [Average Review Score],
+        "On-Time Review Score", [On-Time Review Score],
+        "Late Delivery Review Score", [Late Delivery Review Score],
+        "Category Revenue Contribution", DIVIDE ( CALCULATE ( [Total Revenue], KEEPFILTERS ( 'Dim Product'[category_english] = "health_beauty" ) ), [Total Revenue] ),
+        "Top-10 Products Revenue Share", [Top-10 Products Revenue Share],
+        "Payment Reconciliation Net Gap", [Payment Reconciliation Net Gap],
+        "RFM Customer Count", [RFM Customer Count]
+    ),
+    // Context 2: month_2018_05 (`'Dim Date'[year_month] = "2018-05"`, plus `is_analysis_window` on KPI-07..12; `'Fact Orders'` -> `'Dim Customer'` for KPI-21)
+    CALCULATETABLE (
+        ROW (
+            "filter_context", "month_2018_05",
+            "Total Revenue", [Total Revenue],
+            "GMV", [GMV],
+            "Delivered Revenue", [Delivered Revenue],
+            "Total Orders", [Total Orders],
+            "Average Order Value", [Average Order Value],
+            "Unique Customers", [Unique Customers],
+            "Revenue Previous Month", CALCULATE ( [Revenue Previous Month], 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue MoM Growth", CALCULATE ( [Revenue MoM Growth], 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue Previous Year", CALCULATE ( [Revenue Previous Year], 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue YoY Growth", CALCULATE ( [Revenue YoY Growth], 'Dim Date'[is_analysis_window] = TRUE () ),
+            "YTD Revenue", CALCULATE ( [YTD Revenue], 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Rolling 3-Month Revenue", CALCULATE ( [Rolling 3-Month Revenue], 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Repeat Customer Rate", [Repeat Customer Rate],
+            "Average Delivery Days", [Average Delivery Days],
+            "Late Delivery Rate", [Late Delivery Rate],
+            "Average Delay Days", [Average Delay Days],
+            "Average Review Score", [Average Review Score],
+            "On-Time Review Score", [On-Time Review Score],
+            "Late Delivery Review Score", [Late Delivery Review Score],
+            "Category Revenue Contribution", DIVIDE ( CALCULATE ( [Total Revenue], KEEPFILTERS ( 'Dim Product'[category_english] = "health_beauty" ) ), [Total Revenue] ),
+            "Top-10 Products Revenue Share", [Top-10 Products Revenue Share],
+            "Payment Reconciliation Net Gap", [Payment Reconciliation Net Gap],
+            "RFM Customer Count",
+                CALCULATE (
+                    [RFM Customer Count],
+                    TREATAS (
+                        CALCULATETABLE (
+                            VALUES ( 'Fact Orders'[customer_key] ),
+                            'Fact Orders'[is_revenue_order] = TRUE ()
+                        ),
+                        'Dim Customer'[customer_key]
+                    )
+                )
+        ),
+        'Dim Date'[year_month] = "2018-05"
+    ),
+    // Context 3: state_SP (`'Dim Customer'[customer_state] = "SP"` per D-19 filters items, orders, and reviews via one path; `'Dim Date'` ref `2018-08` for KPI-07..12; `'Fact Orders'` -> `'Dim Customer'` for KPI-21)
+    CALCULATETABLE (
+        ROW (
+            "filter_context", "state_SP",
+            "Total Revenue", [Total Revenue],
+            "GMV", [GMV],
+            "Delivered Revenue", [Delivered Revenue],
+            "Total Orders", [Total Orders],
+            "Average Order Value", [Average Order Value],
+            "Unique Customers", [Unique Customers],
+            "Revenue Previous Month", CALCULATE ( [Revenue Previous Month], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue MoM Growth", CALCULATE ( [Revenue MoM Growth], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue Previous Year", CALCULATE ( [Revenue Previous Year], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue YoY Growth", CALCULATE ( [Revenue YoY Growth], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "YTD Revenue", CALCULATE ( [YTD Revenue], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Rolling 3-Month Revenue", CALCULATE ( [Rolling 3-Month Revenue], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Repeat Customer Rate", [Repeat Customer Rate],
+            "Average Delivery Days", [Average Delivery Days],
+            "Late Delivery Rate", [Late Delivery Rate],
+            "Average Delay Days", [Average Delay Days],
+            "Average Review Score", [Average Review Score],
+            "On-Time Review Score", [On-Time Review Score],
+            "Late Delivery Review Score", [Late Delivery Review Score],
+            "Category Revenue Contribution", DIVIDE ( CALCULATE ( [Total Revenue], KEEPFILTERS ( 'Dim Product'[category_english] = "health_beauty" ) ), [Total Revenue] ),
+            "Top-10 Products Revenue Share", [Top-10 Products Revenue Share],
+            "Payment Reconciliation Net Gap", [Payment Reconciliation Net Gap],
+            "RFM Customer Count",
+                CALCULATE (
+                    [RFM Customer Count],
+                    TREATAS (
+                        CALCULATETABLE (
+                            VALUES ( 'Fact Orders'[customer_key] ),
+                            'Fact Orders'[is_revenue_order] = TRUE ()
+                        ),
+                        'Dim Customer'[customer_key]
+                    )
+                )
+        ),
+        'Dim Customer'[customer_state] = "SP"
+    ),
+    // Context 4: category_health_beauty (`'Dim Product'[category_english] = "health_beauty"` for items; `TREATAS` via `HbOrders` to `'Fact Orders'`/`'Fact Reviews'`; `HbValidCustomers` to `'Dim Customer'` for KPI-21)
+    CALCULATETABLE (
+        ROW (
+            "filter_context", "category_health_beauty",
+            "Total Revenue", [Total Revenue],
+            "GMV", [GMV],
+            "Delivered Revenue", [Delivered Revenue],
+            "Total Orders", [Total Orders],
+            "Average Order Value", [Average Order Value],
+            "Unique Customers", [Unique Customers],
+            "Revenue Previous Month", CALCULATE ( [Revenue Previous Month], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue MoM Growth", CALCULATE ( [Revenue MoM Growth], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue Previous Year", CALCULATE ( [Revenue Previous Year], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Revenue YoY Growth", CALCULATE ( [Revenue YoY Growth], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "YTD Revenue", CALCULATE ( [YTD Revenue], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Rolling 3-Month Revenue", CALCULATE ( [Rolling 3-Month Revenue], 'Dim Date'[year_month] = "2018-08", 'Dim Date'[is_analysis_window] = TRUE () ),
+            "Repeat Customer Rate", CALCULATE ( [Repeat Customer Rate], TREATAS ( HbOrders, 'Fact Orders'[order_id] ) ),
+            "Average Delivery Days", CALCULATE ( [Average Delivery Days], TREATAS ( HbOrders, 'Fact Orders'[order_id] ) ),
+            "Late Delivery Rate", CALCULATE ( [Late Delivery Rate], TREATAS ( HbOrders, 'Fact Orders'[order_id] ) ),
+            "Average Delay Days", CALCULATE ( [Average Delay Days], TREATAS ( HbOrders, 'Fact Orders'[order_id] ) ),
+            "Average Review Score", CALCULATE ( [Average Review Score], TREATAS ( HbOrders, 'Fact Reviews'[order_id] ) ),
+            "On-Time Review Score", CALCULATE ( [On-Time Review Score], TREATAS ( HbOrders, 'Fact Reviews'[order_id] ) ),
+            "Late Delivery Review Score", CALCULATE ( [Late Delivery Review Score], TREATAS ( HbOrders, 'Fact Reviews'[order_id] ) ),
+            "Category Revenue Contribution", DIVIDE ( CALCULATE ( [Total Revenue], KEEPFILTERS ( 'Dim Product'[category_english] = "health_beauty" ) ), [Total Revenue] ),
+            "Top-10 Products Revenue Share", [Top-10 Products Revenue Share],
+            "Payment Reconciliation Net Gap", CALCULATE ( [Payment Reconciliation Net Gap], TREATAS ( HbOrders, 'Fact Orders'[order_id] ) ),
+            "RFM Customer Count", CALCULATE ( [RFM Customer Count], TREATAS ( HbValidCustomers, 'Dim Customer'[customer_key] ) )
+        ),
+        'Dim Product'[category_english] = "health_beauty"
+    )
+)

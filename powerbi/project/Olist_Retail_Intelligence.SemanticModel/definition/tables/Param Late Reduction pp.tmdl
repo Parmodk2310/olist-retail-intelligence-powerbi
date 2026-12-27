@@ -1,0 +1,31 @@
+table 'Param Late Reduction pp'
+	lineageTag: a8348726-f5aa-4a14-9c49-8a84e8d08738
+
+	measure 'Param Late Reduction pp Value' = ```
+			
+			        SELECTEDVALUE ( 'Param Late Reduction pp'[Param Late Reduction pp], 0 )
+			```
+		lineageTag: ecca10b1-417a-4a76-941c-e374cb382662
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Param Late Reduction pp'
+		lineageTag: 43647c86-6bb8-4a54-bb4f-7b467f567401
+		summarizeBy: none
+		sourceColumn: [Value]
+
+		extendedProperty ParameterMetadata =
+				{
+				  "version": 0
+				}
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'Param Late Reduction pp' = calculated
+		mode: import
+		source = GENERATESERIES(0, 5, 0.5)
+
+	annotation PBI_Id = c128a67524454cb5a1e8ab1abe739e92
+

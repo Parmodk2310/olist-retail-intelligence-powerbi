@@ -1,0 +1,76 @@
+table 'Dim Geography'
+	lineageTag: 029d7342-1866-4e68-8e30-47000506bdf7
+
+	column geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: ec199233-4ae8-4bfd-9895-269825ddd6bd
+		summarizeBy: none
+		sourceColumn: geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column zip_code_prefix
+		dataType: string
+		lineageTag: bbbb892f-e85f-4e1d-beed-cb2c36aae077
+		summarizeBy: none
+		sourceColumn: zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		lineageTag: 21be3472-6927-4c91-9f23-9cf16409a498
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column state
+		dataType: string
+		lineageTag: 174a6a79-a492-49fc-8ce0-9b75c73525b5
+		summarizeBy: none
+		sourceColumn: state
+
+		annotation SummarizationSetBy = Automatic
+
+	column latitude
+		dataType: double
+		lineageTag: ef27f7cc-d37b-4bae-8fd3-364c18390c91
+		summarizeBy: sum
+		sourceColumn: latitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column longitude
+		dataType: double
+		lineageTag: 16ed2b53-c408-48d0-a4a1-3338cc5aa9e3
+		summarizeBy: sum
+		sourceColumn: longitude
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column has_geo_coords
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e57a5d57-81b8-4953-8244-37c802362afb
+		summarizeBy: none
+		sourceColumn: has_geo_coords
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Geography' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost", "olist_retail"),
+				  #"Navigation 1" = Source{[Schema = "dwh", Item = "dim_geography"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

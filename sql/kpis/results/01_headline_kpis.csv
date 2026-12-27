@@ -1,0 +1,40 @@
+kpi_id,kpi_name,filter_context,sql_value,unit
+KPI-01,Total Revenue,all,13494400.74,BRL
+KPI-01,Total Revenue,category_health_beauty,1255695.13,BRL
+KPI-01,Total Revenue,month_2018_05,992871.75,BRL
+KPI-01,Total Revenue,state_SP,5165781.70,BRL
+KPI-02,GMV,all,15735527.03,BRL
+KPI-02,GMV,category_health_beauty,1437665.78,BRL
+KPI-02,GMV,month_2018_05,1145686.46,BRL
+KPI-02,GMV,state_SP,5880371.61,BRL
+KPI-03,Delivered Revenue,all,13221498.11,BRL
+KPI-03,Delivered Revenue,category_health_beauty,1233131.72,BRL
+KPI-03,Delivered Revenue,month_2018_05,977544.69,BRL
+KPI-03,Delivered Revenue,state_SP,5069547.64,BRL
+KPI-04,Total Orders,all,98199,orders
+KPI-04,Total Orders,category_health_beauty,8800,orders
+KPI-04,Total Orders,month_2018_05,6833,orders
+KPI-04,Total Orders,state_SP,41130,orders
+KPI-05,Average Order Value,all,137.42,BRL
+KPI-05,Average Order Value,category_health_beauty,142.69,BRL
+KPI-05,Average Order Value,month_2018_05,145.31,BRL
+KPI-05,Average Order Value,state_SP,125.60,BRL
+KPI-06,Unique Customers,all,94983,customers
+KPI-06,Unique Customers,category_health_beauty,8644,customers
+KPI-06,Unique Customers,month_2018_05,6775,customers
+KPI-06,Unique Customers,state_SP,39741,customers
+KPI-13,Repeat Customer Rate,all,0.030403,ratio
+KPI-13,Repeat Customer Rate,month_2018_05,0.008118,ratio
+KPI-13,Repeat Customer Rate,state_SP,0.031502,ratio
+KPI-14,Average Delivery Days,all,12.558217,days
+KPI-14,Average Delivery Days,month_2018_05,11.419029,days
+KPI-14,Average Delivery Days,state_SP,8.763390,days
+KPI-15,Late Delivery Rate,all,0.067731,ratio
+KPI-15,Late Delivery Rate,month_2018_05,0.065639,ratio
+KPI-15,Late Delivery Rate,state_SP,0.044939,ratio
+KPI-16,Delivery Delay Days,all,-11.875889,days
+KPI-16,Delivery Delay Days,month_2018_05,-12.190991,days
+KPI-16,Delivery Delay Days,state_SP,-11.076693,days
+KPI-17,Average Review Score,all,4.086386,score_1_to_5
+KPI-17,Average Review Score,month_2018_05,4.194180,score_1_to_5
+KPI-17,Average Review Score,state_SP,4.173200,score_1_to_5

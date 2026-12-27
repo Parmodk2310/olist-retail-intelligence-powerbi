@@ -1,0 +1,69 @@
+table 'State Map'
+	lineageTag: 871ebbde-0080-417e-a260-65f2953e90a4
+
+	column state_code
+		dataType: string
+		lineageTag: c67fd5d5-5eeb-4565-8c8c-dbaa473a0d92
+		summarizeBy: none
+		sourceColumn: state_code
+
+		annotation SummarizationSetBy = Automatic
+
+	column state_name
+		dataType: string
+		lineageTag: d88394f3-cacc-41ae-98b3-d988cadab191
+		dataCategory: StateOrProvince
+		summarizeBy: none
+		sourceColumn: state_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column centroid_lat
+		dataType: double
+		lineageTag: 6b1434ba-c5a7-4238-9223-1caff40760bb
+		dataCategory: Latitude
+		summarizeBy: none
+		sourceColumn: centroid_lat
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column centroid_lon
+		dataType: double
+		lineageTag: 21395a3d-aa91-4ddb-b766-50b7df46f7ea
+		dataCategory: Longitude
+		summarizeBy: none
+		sourceColumn: centroid_lon
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition 'State Map' = m
+		mode: import
+		source =
+				// Query name in Power BI: State Map
+				// Paste everything below into Home > New Source > Blank Query > Advanced Editor
+				// Requires parameters PgServer and PgDatabase
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    dwh_v_state_map = Source{[Schema = "dwh", Item = "v_state_map"]}[Data],
+				    Selected = Table.SelectColumns(
+				        dwh_v_state_map,
+				        {"state_code", "state_name", "centroid_lat", "centroid_lon"}
+				    ),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"state_code", type text},
+				            {"state_name", type text},
+				            {"centroid_lat", type number},
+				            {"centroid_lon", type number}
+				        }
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

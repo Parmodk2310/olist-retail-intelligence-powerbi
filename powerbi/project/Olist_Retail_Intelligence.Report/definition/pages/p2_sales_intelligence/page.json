@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
+  "name": "p2_sales_intelligence",
+  "displayName": "Sales",
+  "displayOption": "FitToPage",
+  "height": 720,
+  "width": 1280,
+  "objects": {
+    "background": [
+      {
+        "properties": {
+          "color": {
+            "solid": {
+              "color": {
+                "expr": {
+                  "Literal": {
+                    "Value": "'#F8FAFC'"
+                  }
+                }
+              }
+            }
+          },
+          "transparency": {
+            "expr": {
+              "Literal": {
+                "Value": "0D"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "visualInteractions": [
+    {
+      "source": "p2_s1_slicer_month",
+      "target": "p2_v2_revenue_rolling_combo",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_s1_slicer_month",
+      "target": "p2_v5_monthly_table",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_s3_slicer_category",
+      "target": "p2_v4_payment_mix",
+      "type": "NoFilter"
+    },
+    {
+      "source": "p2_s3_slicer_category",
+      "target": "p2_k5_payment_gap",
+      "type": "NoFilter"
+    }
+  ]
+}

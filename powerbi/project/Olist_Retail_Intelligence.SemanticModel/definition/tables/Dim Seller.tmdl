@@ -1,0 +1,64 @@
+table 'Dim Seller'
+	lineageTag: ea7db685-d917-46ed-b5a6-66a583530a43
+
+	column seller_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 9c01da2c-907c-468f-9f0d-9c35bc5045d9
+		summarizeBy: none
+		sourceColumn: seller_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_id
+		dataType: string
+		lineageTag: 6b376c40-07b6-427f-936f-9839b8cdecc9
+		summarizeBy: none
+		sourceColumn: seller_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_zip_code_prefix
+		dataType: string
+		lineageTag: 9d1b7120-d319-4cea-b4cc-68d47989027a
+		summarizeBy: none
+		sourceColumn: seller_zip_code_prefix
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_city
+		dataType: string
+		lineageTag: 08f3527a-0ae2-4aeb-82ce-184164b3787c
+		summarizeBy: none
+		sourceColumn: seller_city
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_state
+		dataType: string
+		lineageTag: 079f9675-fa45-48cc-a55e-a095c55d4781
+		summarizeBy: none
+		sourceColumn: seller_state
+
+		annotation SummarizationSetBy = Automatic
+
+	column seller_geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a52f1a31-d492-49d2-ba35-182fff46b68b
+		summarizeBy: none
+		sourceColumn: seller_geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Dim Seller' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost", "olist_retail"),
+				  #"Navigation 1" = Source{[Schema = "dwh", Item = "dim_seller"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,238 @@
+// =============================================================================
+// Olist Retail Intelligence & Revenue Analytics — DAX Query View Core Measures
+// Status: UNVERIFIED text artifact (test and apply in Power BI Desktop).
+// Prerequisites:
+//   1. Create blank table `_Measures` (Home > Enter Data > Load).
+//   2. Mark `Dim Date` as Date Table on `'Dim Date'[date]`.
+//   3. Open DAX Query View, paste this script (single `DEFINE` block followed by
+//      `MEASURE` definitions), click "Update model with changes", then assign
+//      Display Folders from the comments below.
+//   4. After creating Page 7 What-If parameters [Param Repeat Lift pp] and
+//      [Param Late Reduction pp], run `measures_scenarios_dax_query_view.dax`.
+// =============================================================================
+
+DEFINE
+
+// Display Folder: 1 Core
+MEASURE '_Measures'[Total Revenue] =
+CALCULATE (
+    SUM ( 'Fact Order Items'[price] ),
+    'Fact Order Items'[is_revenue_order] = TRUE ()
+)
+
+// Display Folder: 1 Core
+MEASURE '_Measures'[GMV] =
+CALCULATE (
+    SUM ( 'Fact Order Items'[price] ) + SUM ( 'Fact Order Items'[freight_value] ),
+    'Fact Order Items'[is_revenue_order] = TRUE ()
+)
+
+// Display Folder: 1 Core
+MEASURE '_Measures'[Delivered Revenue] =
+CALCULATE (
+    SUM ( 'Fact Order Items'[price] ),
+    'Fact Order Items'[is_delivered] = TRUE ()
+)
+
+// Display Folder: 1 Core
+MEASURE '_Measures'[Total Orders] =
+CALCULATE (
+    DISTINCTCOUNT ( 'Fact Order Items'[order_id] ),
+    'Fact Order Items'[is_revenue_order] = TRUE ()
+)
+
+// Display Folder: 1 Core
+MEASURE '_Measures'[Average Order Value] =
+DIVIDE ( [Total Revenue], [Total Orders] )
+
+// Display Folder: 1 Core
+MEASURE '_Measures'[Unique Customers] =
+CALCULATE (
+    DISTINCTCOUNT ( 'Fact Order Items'[customer_key] ),
+    'Fact Order Items'[is_revenue_order] = TRUE ()
+)
+
+// Display Folder: 2 Time Intelligence
+MEASURE '_Measures'[Revenue Previous Month] =
+CALCULATE ( [Total Revenue], DATEADD ( 'Dim Date'[date], -1, MONTH ) )
+
+// Display Folder: 2 Time Intelligence
+MEASURE '_Measures'[Revenue MoM Growth] =
+VAR Prev = [Revenue Previous Month]
+RETURN
+    IF ( NOT ISBLANK ( Prev ) && Prev <> 0, DIVIDE ( [Total Revenue] - Prev, Prev ) )
+
+// Display Folder: 2 Time Intelligence
+MEASURE '_Measures'[Revenue Previous Year] =
+CALCULATE ( [Total Revenue], SAMEPERIODLASTYEAR ( 'Dim Date'[date] ) )
+
+// Display Folder: 2 Time Intelligence
+MEASURE '_Measures'[Revenue YoY Growth] =
+VAR Prev = [Revenue Previous Year]
+RETURN
+    IF ( NOT ISBLANK ( Prev ) && Prev <> 0, DIVIDE ( [Total Revenue] - Prev, Prev ) )
+
+// Display Folder: 2 Time Intelligence
+MEASURE '_Measures'[YTD Revenue] =
+TOTALYTD ( [Total Revenue], 'Dim Date'[date] )
+
+// Display Folder: 2 Time Intelligence
+MEASURE '_Measures'[Rolling 3-Month Revenue] =
+CALCULATE (
+    [Total Revenue],
+    DATESINPERIOD ( 'Dim Date'[date], MAX ( 'Dim Date'[date] ), -3, MONTH )
+)
+
+// Display Folder: 3 Customer
+MEASURE '_Measures'[Repeat Customer Rate] =
+VAR CustomersInContext = VALUES ( 'Fact Orders'[customer_key] )
+VAR Repeaters =
+    COUNTROWS (
+        FILTER (
+            CustomersInContext,
+            CALCULATE (
+                DISTINCTCOUNT ( 'Fact Orders'[order_id] ),
+                'Fact Orders'[is_revenue_order] = TRUE ()
+            ) >= 2
+        )
+    )
+VAR TotalValid =
+    COUNTROWS (
+        FILTER (
+            CustomersInContext,
+            CALCULATE (
+                DISTINCTCOUNT ( 'Fact Orders'[order_id] ),
+                'Fact Orders'[is_revenue_order] = TRUE ()
+            ) >= 1
+        )
+    )
+RETURN
+    DIVIDE ( Repeaters, TotalValid )
+
+// Display Folder: 3 Customer
+MEASURE '_Measures'[RFM Customer Count] =
+COUNTROWS ( 'Customer RFM' )
+
+// Display Folder: 4 Delivery & Experience
+MEASURE '_Measures'[Average Delivery Days] =
+CALCULATE (
+    AVERAGE ( 'Fact Orders'[delivery_days] ),
+    'Fact Orders'[is_delivered] = TRUE ()
+)
+
+// Display Folder: 4 Delivery & Experience
+// D-16: uses NOT NULL Fact Orders[is_late_known] = TRUE () so DAX never relies on BLANK semantics.
+MEASURE '_Measures'[Late Delivery Rate] =
+VAR KnownDeliveries =
+    CALCULATE (
+        COUNTROWS ( 'Fact Orders' ),
+        'Fact Orders'[is_late_known] = TRUE ()
+    )
+VAR LateDeliveries =
+    CALCULATE (
+        COUNTROWS ( 'Fact Orders' ),
+        'Fact Orders'[is_late_known] = TRUE (),
+        'Fact Orders'[is_late] = TRUE ()
+    )
+RETURN
+    IF (
+        KnownDeliveries > 0,
+        DIVIDE ( COALESCE ( LateDeliveries, 0 ), KnownDeliveries )
+    )
+
+// Display Folder: 4 Delivery & Experience
+MEASURE '_Measures'[Average Delay Days] =
+CALCULATE (
+    AVERAGE ( 'Fact Orders'[delay_days] ),
+    'Fact Orders'[is_delivered] = TRUE ()
+)
+
+// Display Folder: 4 Delivery & Experience
+// Purchase date is the active date basis for all review KPIs (Fact Reviews[purchase_date_key] -> Dim Date[date_key]).
+MEASURE '_Measures'[Average Review Score] =
+CALCULATE (
+    AVERAGE ( 'Fact Reviews'[review_score] ),
+    'Fact Reviews'[is_latest_order_review] = TRUE ()
+)
+
+// Display Folder: 4 Delivery & Experience
+// D-16: filters NOT NULL Fact Reviews[is_late_known] = TRUE () so DAX never coerces BLANK() to FALSE().
+MEASURE '_Measures'[On-Time Review Score] =
+CALCULATE (
+    [Average Review Score],
+    'Fact Reviews'[is_late_known] = TRUE (),
+    'Fact Reviews'[is_late] = FALSE ()
+)
+
+// Display Folder: 4 Delivery & Experience
+MEASURE '_Measures'[Late Delivery Review Score] =
+CALCULATE (
+    [Average Review Score],
+    'Fact Reviews'[is_late_known] = TRUE (),
+    'Fact Reviews'[is_late] = TRUE ()
+)
+
+// Display Folder: 5 Product & Reconciliation
+MEASURE '_Measures'[Category Revenue Contribution] =
+DIVIDE (
+    [Total Revenue],
+    CALCULATE ( [Total Revenue], ALLSELECTED ( 'Dim Product'[category_english] ) )
+)
+
+// Display Folder: 5 Product & Reconciliation
+MEASURE '_Measures'[Revenue Rank (Product)] =
+RANKX ( ALLSELECTED ( 'Dim Product'[product_id] ), [Total Revenue], , DESC, DENSE )
+
+// Display Folder: 5 Product & Reconciliation
+MEASURE '_Measures'[Top-10 Products Revenue] =
+CALCULATE (
+    [Total Revenue],
+    TOPN ( 10, ALLSELECTED ( 'Dim Product'[product_id] ), [Total Revenue], DESC )
+)
+
+// Display Folder: 5 Product & Reconciliation
+MEASURE '_Measures'[Top-10 Products Revenue Share] =
+DIVIDE ( [Top-10 Products Revenue], [Total Revenue] )
+
+// Display Folder: 5 Product & Reconciliation
+MEASURE '_Measures'[Payment Reconciliation Net Gap] =
+SUMX (
+    'Fact Orders',
+    'Fact Orders'[payment_total]
+        - ( 'Fact Orders'[order_price_total] + 'Fact Orders'[order_freight_total] )
+)
+
+// Display Folder: 6 Titles, Geography & Simulated Scenarios
+MEASURE '_Measures'[Seller Geography Revenue] =
+CALCULATE (
+    [Total Revenue],
+    USERELATIONSHIP ( 'Fact Order Items'[seller_geography_key], 'Dim Geography'[geography_key] )
+)
+
+// Display Folder: 6 Titles, Geography & Simulated Scenarios
+MEASURE '_Measures'[Title - Revenue Trend] =
+"Monthly Revenue ("
+    & FORMAT ( MIN ( 'Dim Date'[date] ), "mmm yyyy" )
+    & " to "
+    & FORMAT ( MAX ( 'Dim Date'[date] ), "mmm yyyy" )
+    & ")"
+
+// Display Folder: 6 Titles, Geography & Simulated Scenarios
+MEASURE '_Measures'[Title - State] =
+"Performance: "
+    & IF (
+        HASONEVALUE ( 'Dim Customer'[customer_state] ),
+        SELECTEDVALUE ( 'Dim Customer'[customer_state] ),
+        "All States"
+    )
+
+EVALUATE
+	ROW(
+		"Total Revenue", [Total Revenue],
+		"Delivered Revenue", [Delivered Revenue],
+		"Total Orders", [Total Orders],
+		"Unique Customers", [Unique Customers],
+		"Average Review Score", [Average Review Score],
+		"On-Time Review Score", [On-Time Review Score],
+		"Late Delivery Review Score", [Late Delivery Review Score]
+	)

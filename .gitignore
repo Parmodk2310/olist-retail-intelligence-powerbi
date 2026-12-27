@@ -1,0 +1,34 @@
+# Virtual environments & Python caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# Secrets and local environment overrides
+.env
+.env.*
+!.env.example
+
+# Data layers (raw/interim/processed are reproducible or externally sourced)
+data/raw/*
+!data/raw/MANIFEST.md
+data/interim/*
+data/processed/*
+
+# Power BI local PBIP cache, per-user security/editor files, and PBIX binaries:
+**/.pbi/
+*.pbix
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

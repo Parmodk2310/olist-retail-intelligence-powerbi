@@ -1,0 +1,429 @@
+table _Measures
+	lineageTag: 4f629636-49cb-4886-adbc-21fdb3100b6b
+
+	measure 'Total Revenue' = ```
+			
+					CALCULATE(
+						SUM('Fact Order Items'[price]),
+						'Fact Order Items'[is_revenue_order] = TRUE()
+					)
+			```
+		lineageTag: 9d58e0e8-649b-4d6c-801c-f7ca3aa9433c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Total Orders' = ```
+			
+					CALCULATE(
+						DISTINCTCOUNT('Fact Order Items'[order_id]),
+						'Fact Order Items'[is_revenue_order] = TRUE()
+					)
+			```
+		formatString: 0
+		lineageTag: 11c2858d-1254-4064-9cf2-05467d651957
+
+	measure 'Average Order Value' = ```
+			
+					DIVIDE(
+						[Total Revenue],
+						[Total Orders]
+					)
+			```
+		lineageTag: 088587a9-b314-4ff6-bac4-38d6f7f6b5d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Unique Customers' = ```
+			
+					CALCULATE(
+						DISTINCTCOUNT('Fact Order Items'[customer_key]),
+						'Fact Order Items'[is_revenue_order] = TRUE()
+					)
+			```
+		formatString: 0
+		lineageTag: 4ccea0d1-c2c7-4934-84e5-d39b6cebaf5f
+
+	measure GMV = ```
+			
+					CALCULATE(
+						SUM('Fact Order Items'[price]) + SUM('Fact Order Items'[freight_value]),
+						'Fact Order Items'[is_revenue_order] = TRUE()
+					)
+			```
+		lineageTag: 744e5d90-8a50-4c76-8448-f4e888138396
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Delivered Revenue' = ```
+			
+					CALCULATE(
+						SUM('Fact Order Items'[price]),
+						'Fact Order Items'[is_delivered] = TRUE()
+					)
+			```
+		lineageTag: 14d11638-4956-42fa-941c-a2916ae0114b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Previous Month' = ```
+			
+					CALCULATE(
+						[Total Revenue],
+						DATEADD(
+							'Dim Date'[date],
+							-1,
+							MONTH
+						)
+					)
+			```
+		lineageTag: 3428c9eb-98f3-47b0-a9f1-fe293ef0bb06
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue MoM Growth' = ```
+			
+					VAR Prev = [Revenue Previous Month]
+					RETURN
+						IF(
+							NOT ISBLANK(Prev) && Prev <> 0,
+							DIVIDE(
+								[Total Revenue] - Prev,
+								Prev
+							)
+						)
+			```
+		lineageTag: 44d4c8ac-e868-4590-91bc-89d420a624d7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Previous Year' = ```
+			
+					CALCULATE(
+						[Total Revenue],
+						SAMEPERIODLASTYEAR('Dim Date'[date])
+					)
+			```
+		lineageTag: d8d25519-cddd-452d-936a-dc76eb1f30c8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue YoY Growth' = ```
+			
+					VAR Prev = [Revenue Previous Year]
+					RETURN
+						IF(
+							NOT ISBLANK(Prev) && Prev <> 0,
+							DIVIDE(
+								[Total Revenue] - Prev,
+								Prev
+							)
+						)
+			```
+		lineageTag: 489f396d-ba21-427b-ab14-41cd2f7bdcd7
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'YTD Revenue' = ```
+			
+					TOTALYTD(
+						[Total Revenue],
+						'Dim Date'[date]
+					)
+			```
+		lineageTag: 2ff80a88-a71e-425d-aef0-2073b7fab690
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Rolling 3-Month Revenue' = ```
+			
+					CALCULATE(
+						[Total Revenue],
+						DATESINPERIOD(
+							'Dim Date'[date],
+							MAX('Dim Date'[date]),
+							-3,
+							MONTH
+						)
+					)
+			```
+		lineageTag: 36e58491-9ba1-4462-90b4-f79cd286ec0b
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Repeat Customer Rate' = ```
+			
+					VAR CustomersInContext = VALUES('Fact Orders'[customer_key])
+					VAR Repeaters =
+					COUNTROWS(FILTER(
+						CustomersInContext,
+						CALCULATE(
+							DISTINCTCOUNT('Fact Orders'[order_id]),
+							'Fact Orders'[is_revenue_order] = TRUE()
+						) >= 2
+					)
+					)
+					VAR TotalValid =
+					COUNTROWS(FILTER(
+						CustomersInContext,
+						CALCULATE(
+							DISTINCTCOUNT('Fact Orders'[order_id]),
+							'Fact Orders'[is_revenue_order] = TRUE()
+						) >= 1
+					)
+					)
+					RETURN
+						DIVIDE(
+							Repeaters,
+							TotalValid
+						)
+			```
+		lineageTag: 3bf7e406-2359-4236-998b-6db32f6d3260
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'RFM Customer Count' = ```
+			
+					COUNTROWS('Customer RFM')
+			```
+		formatString: 0
+		lineageTag: b9acdb31-3ed2-4456-8043-d389fd8588ba
+
+	measure 'Average Delivery Days' = ```
+			
+					CALCULATE(
+						AVERAGE('Fact Orders'[delivery_days]),
+						'Fact Orders'[is_delivered] = TRUE()
+					)
+			```
+		lineageTag: b95455db-b9ee-43a8-9c7b-97850ae8470f
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Delivery Rate' = ```
+			
+					VAR KnownDeliveries =
+						CALCULATE(
+							COUNTROWS('Fact Orders'),
+							'Fact Orders'[is_late_known] = TRUE()
+						)
+					VAR LateDeliveries =
+						CALCULATE(
+							COUNTROWS('Fact Orders'),
+							'Fact Orders'[is_late_known] = TRUE(),
+							'Fact Orders'[is_late] = TRUE()
+						)
+					RETURN
+						IF(
+							KnownDeliveries > 0,
+							DIVIDE(COALESCE(LateDeliveries, 0), KnownDeliveries)
+						)
+			```
+		lineageTag: 27713979-884a-42f7-a880-528a25a0cfbd
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Delay Days' = ```
+			
+					CALCULATE(
+						AVERAGE('Fact Orders'[delay_days]),
+						'Fact Orders'[is_delivered] = TRUE()
+					)
+			```
+		lineageTag: 5ddbd4cc-37d7-469a-812e-c443592efae9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Average Review Score' = ```
+			
+					CALCULATE(
+						AVERAGE('Fact Reviews'[review_score]),
+						'Fact Reviews'[is_latest_order_review] = TRUE()
+					)
+			```
+		lineageTag: 8f73dfd4-eb23-46dc-9579-fdb8a5bc916d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'On-Time Review Score' = ```
+			
+					CALCULATE(
+						[Average Review Score],
+						'Fact Reviews'[is_late_known] = TRUE(),
+						'Fact Reviews'[is_late] = FALSE()
+					)
+			```
+		lineageTag: 91418fc7-b20b-4aea-bb32-62ee5a37fdf6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Late Delivery Review Score' = ```
+			
+					CALCULATE(
+						[Average Review Score],
+						'Fact Reviews'[is_late_known] = TRUE(),
+						'Fact Reviews'[is_late] = TRUE()
+					)
+			```
+		lineageTag: e4d91b3a-958a-4d26-9cd8-010c8f4cfc3d
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Category Revenue Contribution' = ```
+			
+					DIVIDE(
+						[Total Revenue],
+						CALCULATE(
+							[Total Revenue],
+							ALLSELECTED('Dim Product'[category_english])
+						)
+					)
+			```
+		lineageTag: 63368ec8-c4e9-40a9-b67a-9e8eb88193b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Revenue Rank (Product)' = ```
+			
+					RANKX(
+						ALLSELECTED('Dim Product'[product_id]),
+						[Total Revenue],
+						,
+						DESC,
+						DENSE
+					)
+			```
+		formatString: 0
+		lineageTag: 0cb6b185-8571-44ad-9b51-a4b7ebfafd6e
+
+	measure 'Top-10 Products Revenue' = ```
+			
+					CALCULATE(
+						[Total Revenue],
+						TOPN(
+							10,
+							ALLSELECTED('Dim Product'[product_id]),
+							[Total Revenue],
+							DESC
+						)
+					)
+			```
+		lineageTag: 9c492af8-65c8-4c91-8355-7d0f82a9b4e4
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Top-10 Products Revenue Share' = ```
+			
+					DIVIDE(
+						[Top-10 Products Revenue],
+						[Total Revenue]
+					)
+			```
+		lineageTag: d3ef8251-ecb6-4909-b815-dec0c21cf19c
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Payment Reconciliation Net Gap' = ```
+			
+					SUMX(
+						'Fact Orders',
+						'Fact Orders'[payment_total]
+						- ('Fact Orders'[order_price_total] + 'Fact Orders'[order_freight_total])
+					)
+			```
+		lineageTag: a0fc1aac-57f6-44b1-ad01-71a8461bbf03
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Seller Geography Revenue' = ```
+			
+					CALCULATE(
+						[Total Revenue],
+						USERELATIONSHIP(
+							'Fact Order Items'[seller_geography_key],
+							'Dim Geography'[geography_key]
+						)
+					)
+			```
+		lineageTag: ed3aacdd-976e-457c-ae5c-e631247a6fa9
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Title - Revenue Trend' = ```
+			
+					"Monthly Revenue ("
+					& FORMAT(
+						MIN('Dim Date'[date]),
+						"mmm yyyy"
+					)
+					& " to "
+					& FORMAT(
+						MAX('Dim Date'[date]),
+						"mmm yyyy"
+					)
+					& ")"
+			```
+		lineageTag: e9f7483d-0f0b-407a-ab6c-843e0943f619
+
+	measure 'Title - State' = ```
+			
+					"Performance: "
+					& IF(
+						HASONEVALUE('Dim Customer'[customer_state]),
+						SELECTEDVALUE('Dim Customer'[customer_state]),
+						"All States"
+					)
+			```
+		lineageTag: 25fa54fe-2d16-436d-96fe-d58b950e301d
+
+	measure 'Simulated Projected Revenue' =
+			
+			CALCULATE (
+			    SUM ( 'Forecast Monthly'[point_forecast] ),
+			    'Forecast Monthly'[is_best_model] = TRUE (),
+			    'Forecast Monthly'[series_type] = "forecast"
+			) + [Simulated Scenario Uplift BRL]
+		lineageTag: 49831775-43b4-4044-bb80-454aa28839fb
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Simulated Scenario Uplift BRL' =
+			
+			// Valid customer base is calculated dynamically from `'Fact Orders'[customer_key]`.
+			// Verified on `olist_retail`: COUNT(DISTINCT customer_key) = COUNT(DISTINCT customer_unique_id) = 94,990
+			// because `dwh.dim_customer` is 1:1 with `customer_unique_id` (D-03). Kept as `'Fact Orders'` rather than `[Unique Customers]` (94,983).
+			// `[Param Late Save Rate Value]` (default 0.20) is an Assumption, not a measured value.
+			VAR ValidCustomerBase =
+			    CALCULATE (
+			        DISTINCTCOUNT ( 'Fact Orders'[customer_key] ),
+			        'Fact Orders'[is_revenue_order] = TRUE ()
+			    )
+			VAR HorizonShareOfWindow = 6.0 / 20.0  // Assumption, not a measured value: 6-month forecast horizon vs 20-month analysis window
+			VAR HorizonRev =
+			    CALCULATE (
+			        SUM ( 'Forecast Monthly'[point_forecast] ),
+			        'Forecast Monthly'[is_best_model] = TRUE (),
+			        'Forecast Monthly'[series_type] = "forecast"
+			    )
+			VAR RepeatLiftOrders =
+			    ValidCustomerBase * ( [Param Repeat Lift pp Value] / 100.0 ) * HorizonShareOfWindow
+			VAR LateSavedOrders =
+			    DIVIDE ( HorizonRev, [Average Order Value] )
+			        * ( [Param Late Reduction pp Value] / 100.0 )
+			        * [Param Late Save Rate Value]
+			RETURN
+			    ( RepeatLiftOrders + LateSavedOrders ) * [Average Order Value]
+		lineageTag: 68e28e76-01bd-4eb6-914c-b98435752140
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition _Measures = m
+		mode: import
+		source =
+				let
+				  Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Column1 = _t]),
+				    #"Removed Columns" = Table.RemoveColumns(Source,{"Column1"})
+				in
+				  #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

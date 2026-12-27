@@ -1,0 +1,35 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-IN
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["Cohort_Retention","Customer RFM","Dim Customer","Dim Date","Dim Geography","Dim Product","Dim Seller","Fact Order Items","Fact Orders","Fact Payments","Fact Reviews","Forecast Monthly","PgServer","PgDatabase","_Measures","State Map"]
+
+annotation PBI_ProTooling = ["DaxQueryView_Desktop","DevMode"]
+
+ref table Cohort_Retention
+ref table 'Customer RFM'
+ref table 'Dim Customer'
+ref table 'Dim Date'
+ref table 'Dim Geography'
+ref table 'Dim Product'
+ref table 'Dim Seller'
+ref table 'Fact Order Items'
+ref table 'Fact Orders'
+ref table 'Fact Payments'
+ref table 'Fact Reviews'
+ref table 'Forecast Monthly'
+ref table _Measures
+ref table 'Param Repeat Lift pp'
+ref table 'Param Late Reduction pp'
+ref table 'Param Late Save Rate'
+ref table 'State Map'
+
+ref cultureInfo en-US
+

@@ -1,0 +1,61 @@
+// =============================================================================
+// Olist Retail Intelligence & Revenue Analytics — DAX Query View Simulated Measures
+// Status: UNVERIFIED text artifact (test and apply in Power BI Desktop).
+// Prerequisites:
+//   1. Apply `powerbi/dax/measures_dax_query_view.dax` first (creates [Average Order Value]).
+//   2. Create 3 Page 7 What-If Numeric Range parameters in Power BI Desktop
+//      (keep Power BI's default `* Value` measure names — do NOT rename):
+//      - `Param Repeat Lift pp`    -> `[Param Repeat Lift pp Value]`    (0 to 5, step 0.5, default 0)
+//      - `Param Late Reduction pp` -> `[Param Late Reduction pp Value]` (0 to 5, step 0.5, default 0)
+//      - `Param Late Save Rate`    -> `[Param Late Save Rate Value]`    (0 to 1, step 0.05, default 0.20; Assumption, not a measured value)
+//   3. Open DAX Query View, paste this script, click "Update model with changes",
+//      and assign the Display Folder below.
+// =============================================================================
+
+DEFINE
+
+// Display Folder: 6 Titles, Geography & Simulated Scenarios
+// Note: Requires Page 7 What-If parameters [Param Repeat Lift pp Value], [Param Late Reduction pp Value], and [Param Late Save Rate Value]
+MEASURE '_Measures'[Simulated Scenario Uplift BRL] =
+// Valid customer base is calculated dynamically from `'Fact Orders'[customer_key]`.
+// Verified on `olist_retail`: COUNT(DISTINCT customer_key) = COUNT(DISTINCT customer_unique_id) = 94,990
+// because `dwh.dim_customer` is 1:1 with `customer_unique_id` (D-03). Kept as `'Fact Orders'` rather than `[Unique Customers]` (94,983).
+// `[Param Late Save Rate Value]` (default 0.20) is an Assumption, not a measured value.
+VAR ValidCustomerBase =
+    CALCULATE (
+        DISTINCTCOUNT ( 'Fact Orders'[customer_key] ),
+        'Fact Orders'[is_revenue_order] = TRUE ()
+    )
+VAR HorizonShareOfWindow = 6.0 / 20.0  // Assumption, not a measured value: 6-month forecast horizon vs 20-month analysis window
+VAR HorizonRev =
+    CALCULATE (
+        SUM ( 'Forecast Monthly'[point_forecast] ),
+        'Forecast Monthly'[is_best_model] = TRUE (),
+        'Forecast Monthly'[series_type] = "forecast"
+    )
+VAR RepeatLiftOrders =
+    ValidCustomerBase * ( [Param Repeat Lift pp Value] / 100.0 ) * HorizonShareOfWindow
+VAR LateSavedOrders =
+    DIVIDE ( HorizonRev, [Average Order Value] )
+        * ( [Param Late Reduction pp Value] / 100.0 )
+        * [Param Late Save Rate Value]
+RETURN
+    ( RepeatLiftOrders + LateSavedOrders ) * [Average Order Value]
+
+// Display Folder: 6 Titles, Geography & Simulated Scenarios
+// Note: Requires Page 7 What-If parameters via [Simulated Scenario Uplift BRL]
+MEASURE '_Measures'[Simulated Projected Revenue] =
+CALCULATE (
+    SUM ( 'Forecast Monthly'[point_forecast] ),
+    'Forecast Monthly'[is_best_model] = TRUE (),
+    'Forecast Monthly'[series_type] = "forecast"
+) + [Simulated Scenario Uplift BRL]
+
+// Note: DAX Query View requires an EVALUATE statement to run a query preview.
+// Uncomment the EVALUATE ROW block below after adding the measures to preview values:
+//
+// EVALUATE
+// ROW (
+//     "Simulated Scenario Uplift BRL", [Simulated Scenario Uplift BRL],
+//     "Simulated Projected Revenue", [Simulated Projected Revenue]
+// )

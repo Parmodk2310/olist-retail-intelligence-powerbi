@@ -1,0 +1,15 @@
+/// Postgres server host
+expression PgServer = "localhost" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+	lineageTag: 654bab04-10b8-4aec-af8e-24f129fe240d
+
+	annotation PBI_ResultType = Text
+
+expression PgDatabase =
+		let
+		    Source = "olist_retail" meta [IsParameterQuery = true, IsParameterQueryRequired = true, Type = type text]
+		in
+		    Source
+	lineageTag: 7cdecd56-84b6-401d-85e1-14ef3149e2fe
+
+	annotation PBI_ResultType = Text
+

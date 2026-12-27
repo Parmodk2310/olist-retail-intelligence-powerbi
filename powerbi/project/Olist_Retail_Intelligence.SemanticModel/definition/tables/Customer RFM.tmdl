@@ -1,0 +1,104 @@
+table 'Customer RFM'
+	lineageTag: fa6ece85-7965-4695-9bac-cdccd13f24d3
+
+	column customer_unique_id
+		dataType: string
+		lineageTag: f36c37eb-fd6b-4441-b036-158ae48932d6
+		summarizeBy: none
+		sourceColumn: customer_unique_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column recency_days
+		dataType: int64
+		formatString: 0
+		lineageTag: 9daeba33-04d4-4094-b9d0-d02d8d9c143a
+		summarizeBy: sum
+		sourceColumn: recency_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency_orders
+		dataType: int64
+		formatString: 0
+		lineageTag: 49ba2d90-3295-46e4-9b83-ea60a111fa58
+		summarizeBy: sum
+		sourceColumn: frequency_orders
+
+		annotation SummarizationSetBy = Automatic
+
+	column frequency_band
+		dataType: string
+		lineageTag: f54ad93a-c365-42a3-a174-c5a7e9fbdfbe
+		summarizeBy: none
+		sourceColumn: frequency_band
+
+		annotation SummarizationSetBy = Automatic
+
+	column monetary_revenue
+		dataType: double
+		lineageTag: 207d2535-636f-4a8b-a572-5b5938280564
+		summarizeBy: sum
+		sourceColumn: monetary_revenue
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column r_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f53f9a6-cf02-4b05-8568-11599dd8a63f
+		summarizeBy: sum
+		sourceColumn: r_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column f_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 363b0572-6837-4f86-9f78-0ab493f94b8d
+		summarizeBy: sum
+		sourceColumn: f_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column m_score
+		dataType: int64
+		formatString: 0
+		lineageTag: 9cf7249d-8e33-4b39-8519-f536a0188506
+		summarizeBy: sum
+		sourceColumn: m_score
+
+		annotation SummarizationSetBy = Automatic
+
+	column rfm_segment
+		dataType: string
+		lineageTag: 38796bdc-61ff-4d69-acb7-54ca9a8a1798
+		summarizeBy: none
+		sourceColumn: rfm_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column reference_date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fbda6f19-acab-4662-be45-a775287574d4
+		summarizeBy: none
+		sourceColumn: reference_date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	partition 'Customer RFM' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost", "olist_retail"),
+				  #"Navigation 1" = Source{[Schema = "dwh", Item = "customer_rfm"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+

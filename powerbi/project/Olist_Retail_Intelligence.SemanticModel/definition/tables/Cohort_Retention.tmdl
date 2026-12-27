@@ -1,0 +1,72 @@
+table Cohort_Retention
+	lineageTag: 72299bc8-3d40-4ed9-a26c-6df15599ff90
+
+	column cohort_month
+		dataType: string
+		lineageTag: 3cbddfb8-5d73-4793-a6df-941301472070
+		summarizeBy: none
+		sourceColumn: cohort_month
+
+		annotation SummarizationSetBy = Automatic
+
+	column month_offset
+		dataType: int64
+		formatString: 0
+		lineageTag: 48a04a76-bec4-48ae-8cb8-1892e64d2080
+		summarizeBy: none
+		sourceColumn: month_offset
+
+		annotation SummarizationSetBy = Automatic
+
+	column cohort_size
+		dataType: int64
+		formatString: #,0
+		lineageTag: 646c856f-67aa-4fb5-a3d6-38dbcc61a9dc
+		summarizeBy: sum
+		sourceColumn: cohort_size
+
+		annotation SummarizationSetBy = Automatic
+
+	column active_customers
+		dataType: int64
+		formatString: #,0
+		lineageTag: bcf38e3f-adf1-46e4-b968-66433428f12b
+		summarizeBy: sum
+		sourceColumn: active_customers
+
+		annotation SummarizationSetBy = Automatic
+
+	column retention_rate
+		dataType: double
+		formatString: 0.00%
+		lineageTag: 5664bf36-9fbd-427c-b250-ade4cf4204bb
+		summarizeBy: average
+		sourceColumn: retention_rate
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Cohort_Retention = m
+		mode: import
+		source =
+				let
+				    Source = PostgreSQL.Database(PgServer, PgDatabase),
+				    dwh_v_cohort_retention = Source{[Schema = "dwh", Item = "v_cohort_retention"]}[Data],
+				    Selected = Table.SelectColumns(
+				        dwh_v_cohort_retention,
+				        {"cohort_month", "month_offset", "cohort_size", "active_customers", "retention_rate"}
+				    ),
+				    Typed = Table.TransformColumnTypes(
+				        Selected,
+				        {
+				            {"cohort_month", type text},
+				            {"month_offset", Int64.Type},
+				            {"cohort_size", Int64.Type},
+				            {"active_customers", Int64.Type},
+				            {"retention_rate", type number}
+				        }
+				    )
+				in
+				    Typed
+
+	annotation PBI_ResultType = Table
+

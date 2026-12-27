@@ -1,0 +1,205 @@
+table 'Fact Orders'
+	lineageTag: 4e3fe331-0890-459b-9d92-e138dc9ad1a2
+
+	column order_id
+		dataType: string
+		lineageTag: 0ec4e801-b28a-48f5-b826-151c140d75c4
+		summarizeBy: none
+		sourceColumn: order_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_key
+		dataType: int64
+		formatString: 0
+		lineageTag: 0f808b7e-80c7-4929-a5e2-cba0fa952d31
+		summarizeBy: none
+		sourceColumn: customer_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchase_date_key
+		dataType: int64
+		formatString: 0
+		lineageTag: a9925d65-83a3-4fca-b5f7-53e4e34f62a1
+		summarizeBy: none
+		sourceColumn: purchase_date_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column customer_geography_key
+		dataType: int64
+		formatString: 0
+		lineageTag: aec9108a-21ac-4904-95e7-dc5b040de7eb
+		summarizeBy: none
+		sourceColumn: customer_geography_key
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_status
+		dataType: string
+		lineageTag: db51b63c-3ace-4708-b571-6d55fb118603
+		summarizeBy: none
+		sourceColumn: order_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_purchase_timestamp
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 2ff28628-69d9-4e21-b1f7-3b48b48b9db3
+		summarizeBy: none
+		sourceColumn: order_purchase_timestamp
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_approved_at
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 16d49d1a-421b-4d26-81ed-ff4c25223f5d
+		summarizeBy: none
+		sourceColumn: order_approved_at
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_carrier_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: e850e316-981c-416b-957d-d6eb4d91bcfc
+		summarizeBy: none
+		sourceColumn: order_delivered_carrier_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_delivered_customer_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: a8d44755-a599-4aae-a415-056d9897264e
+		summarizeBy: none
+		sourceColumn: order_delivered_customer_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_estimated_delivery_date
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 12a541a0-e5e9-480d-91e7-67b6bfc96833
+		summarizeBy: none
+		sourceColumn: order_estimated_delivery_date
+
+		annotation SummarizationSetBy = Automatic
+
+	column delivery_days
+		dataType: double
+		lineageTag: 32df283a-fc7a-452f-be64-a8aa978fe4bd
+		summarizeBy: sum
+		sourceColumn: delivery_days
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column delay_days
+		dataType: int64
+		formatString: 0
+		lineageTag: b450829e-7e97-4470-852b-ef2504b0ff4d
+		summarizeBy: sum
+		sourceColumn: delay_days
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_revenue_order
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: e73df46a-d24d-4822-a89b-ee98f46a1979
+		summarizeBy: none
+		sourceColumn: is_revenue_order
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_delivered
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 24cea561-4162-46ec-b66c-7ab8a3a66507
+		summarizeBy: none
+		sourceColumn: is_delivered
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_late
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a573e160-73c0-471e-ba52-d9243f5b63c3
+		summarizeBy: none
+		sourceColumn: is_late
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_date_anomaly
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 157ddc3b-53e8-4333-93b8-c71135b5e89c
+		summarizeBy: none
+		sourceColumn: has_date_anomaly
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_count
+		dataType: int64
+		formatString: 0
+		lineageTag: 2250bb57-2e10-45e0-a663-0d268ee32ebf
+		summarizeBy: sum
+		sourceColumn: item_count
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_price_total
+		dataType: double
+		lineageTag: d282fa3b-f223-4d3b-8cac-c512c29953cd
+		summarizeBy: sum
+		sourceColumn: order_price_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column order_freight_total
+		dataType: double
+		lineageTag: 095730ed-7c5a-4bf5-87b7-9e48c8ce842b
+		summarizeBy: sum
+		sourceColumn: order_freight_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column payment_total
+		dataType: double
+		lineageTag: bbdaee16-8249-4adc-9d08-02a11ec67879
+		summarizeBy: sum
+		sourceColumn: payment_total
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_late_known
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9d888f42-a216-452f-abdc-c0da70dd75c7
+		summarizeBy: none
+		sourceColumn: is_late_known
+
+		annotation SummarizationSetBy = Automatic
+
+	partition 'Fact Orders' = m
+		mode: import
+		source =
+				let
+				  Source = PostgreSQL.Database("localhost", "olist_retail"),
+				  #"Navigation 1" = Source{[Schema = "dwh", Item = "fact_orders"]}[Data]
+				in
+				  #"Navigation 1"
+
+	annotation PBI_ResultType = Table
+
